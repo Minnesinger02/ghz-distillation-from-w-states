@@ -11,5 +11,6 @@ public import S7.Convolution
 public import S7.Hessian
 public import S7.SeriesFinite
 public import S7.Series
+public import S7.Weight
 
 /-! Public entry point for the formalized components of the W-state paper. -/

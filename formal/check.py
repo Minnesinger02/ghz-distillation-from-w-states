@@ -9,19 +9,47 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def run(*cmd):
-    return subprocess.run(cmd, cwd=HERE, text=True, check=True,
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT).stdout
+    # Leave Lake diagnostics visible, keeping them separate from Lean reports.
+    result = subprocess.run(cmd, cwd=HERE, text=True, encoding="utf-8",
+                            capture_output=True)
+    if result.stderr:
+        print(result.stderr, end="", file=sys.stderr)
+    result.check_returncode()
+    if "declaration uses 'sorry'" in result.stderr + result.stdout:
+        raise ValueError("Unfinished declaration detected")
+    return result.stdout
+
+
+REPORT = re.compile(
+    r"^'S7\.(\w+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)[ \t]*$",
+    re.M)
+
+
+def dependencies(text, names):
+    results = REPORT.findall(text)
+    if [name for name, _ in results] != names:
+        raise ValueError("Missing, reordered or duplicate axiom report")
+    # Do not ignore a malformed extra report just because its name is unexpected.
+    if "'S7." in REPORT.sub("", text):
+        raise ValueError("Unparsed Lean declaration in audit output")
+    mapping = {}
+    for name, report in results:
+        axioms = frozenset(report.replace(",", " ").split())
+        if axioms - ALLOWED:
+            raise ValueError(f"Unexpected dependency in {name}: {axioms - ALLOWED}")
+        mapping[name] = axioms
+    return mapping
 
 
 def audit():
     modules = sorted((HERE / "S7").glob("*.lean"))
-    root = (HERE / "S7.lean").read_text()
-    entry = (HERE / "Audit.lean").read_text()
+    root = (HERE / "S7.lean").read_text(encoding="utf-8")
+    entry = (HERE / "Audit.lean").read_text(encoding="utf-8")
     names = []
     for source in modules:
         if f"public import S7.{source.stem}" not in root.splitlines():
             raise ValueError(f"Module absent from S7.lean: {source.name}")
-        code = source.read_text()
+        code = source.read_text(encoding="utf-8")
         if re.search(r"\b(?:sorry|admit|axiom|unsafe|native_decide|implemented_by)\b", code):
             raise ValueError(f"Unexpected proof feature: {source.name}")
         names += re.findall(r"^(?:@\[[^\n]*?\] )?(?:theorem|lemma) (\w+)", code, re.M)
@@ -33,22 +61,12 @@ def audit():
     print(run("lake", "env", "lean", "--version").strip())
     build = run("lake", "build")
     print(build.rstrip())
-    if "declaration uses 'sorry'" in build:
-        raise ValueError("Unfinished declaration detected")
     output = run("lake", "env", "lean", "Audit.lean")
-    results = re.findall(
-        r"'S7\.(\w+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
-        output)
-    if [name for name, _ in results] != names:
-        raise ValueError("Missing axiom output or unexpected Lean message\n" + output)
-    used = set()
-    for name, report in results:
-        axioms = set(report.replace(",", " ").split())
-        if axioms - ALLOWED:
-            raise ValueError(f"Unexpected dependency in {name}: {axioms - ALLOWED}")
-        used.update(axioms)
-    if output.strip() != (HERE / "axioms.txt").read_text().strip():
-        raise ValueError("Axiom output changed. Review the difference from axioms.txt.")
+    observed = dependencies(output, names)
+    expected = dependencies((HERE / "axioms.txt").read_text(encoding="utf-8"), names)
+    if observed != expected:
+        raise ValueError("Axiom dependencies changed. Review axioms.txt.")
+    used = set().union(*observed.values())
     print(f"Checked {len(names)} declarations in {len(modules)} modules.")
     print("Axioms used:", ", ".join(sorted(used)) or "none")
 

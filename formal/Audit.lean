@@ -72,3 +72,13 @@ import S7
 #print axioms S7.one_step
 #print axioms S7.receivers_nonempty
 #print axioms S7.sweep_credit_lower
+#print axioms S7.series_abs_summable
+#print axioms S7.series_deriv
+#print axioms S7.good_odds
+#print axioms S7.good_odds_deriv
+#print axioms S7.da_c
+#print axioms S7.odds_series_relation
+#print axioms S7.w_zero
+#print axioms S7.w_eq_entropy
+#print axioms S7.w_deriv
+#print axioms S7.sh_deriv
