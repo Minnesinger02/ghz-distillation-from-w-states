@@ -1,0 +1,6 @@
+Complementary Bell factors: separate 0 + 0, joint 1
+Complex-branch regression checked against all four physical outcomes
+Nondegenerate complementary factors: joint gain 0.213557066
+r=3 individual LPs 36, product LPs 18, max random pooling gain 0.12170215
+r=4 individual LPs 6, product LPs 3, max random pooling gain 0.03721871
+LP, data-processing identity and residual potential checks passed.

@@ -1,0 +1,15 @@
+Chord and cubic sweep-loss ratios on 90 samples: 0.03313832 .. 0.35708499
+r=3 order support=6 of 6, exact indicator constraints=27
+  verified rounded counts and total rate-loss bound at four block lengths
+r=4 order support=12 of 24, exact indicator constraints=64
+  verified rounded counts and total rate-loss bound at four block lengths
+r=5 order support=20 of 120, exact indicator constraints=125
+  verified rounded counts and total rate-loss bound at four block lengths
+r=6 order support=93 of 720, exact indicator constraints=216
+  verified rounded counts and total rate-loss bound at four block lengths
+Final sweep spectral tests: 872 including 460 singular conditional states
+All permutations [0.4, 0.2, 0.15] V=0.4219180619 final credit=0.4219162211
+All permutations [0.5, 0.5, 0.0] V=0.5000000000 final credit=0.5000000000
+All permutations [0.34, 0.24, 0.11, 0.05] V=0.3124193344 final credit=0.3124189131
+All permutations [0.3, 0.18, 0.16, 0.0] V=0.2297821982 final credit=0.2297808061
+Sweep, order design, and permutation tests passed.

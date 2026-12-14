@@ -1,0 +1,12 @@
+mpmath 1.3.0 decimal digits 48
+U in bits 0.214355035803461716 absolute difference 4.28e-50
+U in bits 0.315064085096610608 absolute difference 0.0
+U in bits 0.0542950324317448945 absolute difference 1.07e-50
+U in bits 0.29327824132197243 absolute difference 0.0
+U in bits 0.225351959216617945 absolute difference 6.41e-50
+constant region, clearance 0.0260192879 computed increase -3.207e-50
+constant region, clearance 0.0569332542 computed increase 0.0
+constant region, clearance 0.00302693795 computed increase 6.415e-50
+two active weights including D=1/4: passed
+two uncorrected complex flags: probabilities 5/16, 3/16, 3/16, 5/16
+High precision regression checks passed.

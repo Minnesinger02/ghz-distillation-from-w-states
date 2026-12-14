@@ -1,0 +1,8 @@
+L=3 M=2 tail=1 tested_bins=6 largest_sum_kernel_rank=0 TD=0.76536081
+L=4 M=2 tail=0 tested_bins=12 largest_sum_kernel_rank=4 TD=0.86599327
+L=6 M=4 tail=2 tested_bins=19 largest_sum_kernel_rank=2 TD=0.98306365
+L=9 M=2 tail=1 tested_bins=43 largest_sum_kernel_rank=4 TD=0.88048337
+L=6 M=2 tail=0 tested_bins=25 largest_sum_kernel_rank=8 TD=0.84357236
+L=9 M=3 tail=0 tested_bins=56 largest_sum_kernel_rank=3 TD=0.79693661
+Orthogonal codes and nonzero remainders: 5 passed
+Fully controlled code checks passed. Bins: 161

@@ -1,0 +1,37 @@
+Certified pooled lower/upper (outward decimals), m = 1 64327195426311 to 64327195426312 times 10^-14
+Certified pooled lower/upper (outward decimals), m = 2 67378772185234 to 67378772185235 times 10^-14
+Certified pooled lower/upper (outward decimals), m = 4 68410525253604 to 68410525253605 times 10^-14
+Certified W3 supremum of sequential credits between .6887218755 and .6887218756
+Kraus completeness, probabilities, phases and average receivers: 400 random + boundary cases
+Small coherent 2-receiver decoder, joint squared overlaps [0.237176 0.238052 0.233962 0.194096]
+r = 3 theorem 0.6887218755
+rounds   1 separate 0.3682480745 pooled 0.6432719543 graded 0.6432719543
+rounds   2 separate 0.5370374438 pooled 0.6737877219 graded 0.6764761931
+rounds   4 separate 0.6162721907 pooled 0.6841052525 graded 0.6854971533
+rounds   7 separate 0.6484102601 pooled 0.6869838107 graded 0.6876420204
+rounds  16 separate 0.6715211234 pooled 0.6883243154 graded 0.6885110484
+rounds  64 separate 0.6845012142 pooled 0.6886902429 graded 0.6887085417
+rounds 128 separate 0.6866196292 pooled 0.6887131196 graded 0.6887185354
+rounds 512 separate 0.6881980437 pooled 0.6887212223 graded 0.6887216665
+r = 4 theorem 0.5408520830
+rounds   1 separate 0.2104020878 pooled 0.4927931447 graded 0.4927931447
+rounds   4 separate 0.4622936935 pooled 0.5360710312 graded 0.5375315129
+rounds  64 separate 0.5361283445 pooled 0.5408198107 graded 0.5408385023
+r = 5 theorem 0.4512050593
+rounds   1 separate 0.1391449606 pooled 0.4064985655 graded 0.4064985655
+rounds   4 separate 0.3755887071 pooled 0.4468138819 graded 0.4481534389
+rounds  64 separate 0.4466004612 pooled 0.4511756730 graded 0.4511926422
+r = 8 theorem 0.3106082533
+rounds   1 separate 0.0597974990 pooled 0.2769685953 graded 0.2769685953
+rounds   4 separate 0.2486536276 pooled 0.3073716707 graded 0.3083404287
+rounds  64 separate 0.3067840837 pooled 0.3105868780 graded 0.3105990802
+r = 12 theorem 0.2257182820
+rounds   1 separate 0.0292092286 pooled 0.2011427670 graded 0.2011427670
+rounds   4 separate 0.1768397525 pooled 0.2233848101 graded 0.2240667926
+rounds  64 separate 0.2226847032 pooled 0.2257029955 graded 0.2257116187
+10000 unequal-weight potential checks plus sender-wise pooling passed
+exhaustive grid DP 3 14 3375 states, pooled optimum 0.6882162845
+exhaustive grid DP 4 7 4096 states, pooled optimum 0.5390604452
+exhaustive grid DP 5 4 3125 states, pooled optimum 0.4468138819
+exhaustive grid DP 6 3 4096 states, pooled optimum 0.3834965050
+All S7 checks passed.

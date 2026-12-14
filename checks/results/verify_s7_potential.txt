@@ -1,0 +1,4 @@
+961 nonnegative exact rational coefficients through total degree 60
+Truncated-weight integral vs kernel: 700 equalities; 50000 convexity and monotonicity trials
+Single-site and simultaneous instrument checks: 170 instruments, 2240 outcome strings, with direct quantum marginal entropies
+All S7 potential checks passed.

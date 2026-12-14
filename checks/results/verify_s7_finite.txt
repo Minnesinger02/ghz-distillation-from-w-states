@@ -1,0 +1,11 @@
+Gram-Schmidt threshold projections, HN operator checks: 1600
+r 3 T 4096 gap times T^2 0.06106338
+r 4 T 4096 gap times T^2 0.06246935
+r 5 T 4096 gap times T^2 0.05735675
+r 8 T 4096 gap times T^2 0.04277150
+r 10 T 4096 gap times T^2 0.03618400
+r 3 largest observed T Var(Z) in nats 0.9598638223234436
+r 4 largest observed T Var(Z) in nats 0.6043805457324041
+r 7 largest observed T Var(Z) in nats 0.2577488118014002
+Conditional qubit variance checks: 3674
+All finite S7 checks passed.
