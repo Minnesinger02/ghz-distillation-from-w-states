@@ -11,11 +11,12 @@
 \definecolor{rust}{HTML}{A74924}
 \usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
  pdftitle={GHZ distillation from W states by coherent weak measurements},
- pdfsubject={Quantum information theory},pdfdisplaydoctitle=true]{hyperref}
+ pdfsubject={Quantum information theory, manuscript revision 3},pdfdisplaydoctitle=true]{hyperref}
 % Leave empty for anonymous circulation. Supply the author block before public submission.
 \newcommand{\AuthorBlock}{}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[C]{\small\sffamily\color{dimtext}GHZ distillation from W states by coherent weak measurements}
+\fancyfoot[L]{\footnotesize\sffamily\color{dimtext}Revision 3\enspace\textperiodcentered\enspace14 December 2026}
 \fancyfoot[C]{\small\sffamily\color{dimtext}\thepage}
 \renewcommand{\headrulewidth}{.35pt}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
@@ -62,7 +63,7 @@ GHZ distillation from W states\\[2pt]by coherent weak measurements\par}
 \vspace{3pt}
 \noindent\begin{minipage}{\linewidth}\small
 \textbf{Abstract.}
-We construct a trace-preserving LOCC protocol that distils GHZ states from the symmetric $r$-party W state at rate $R_r=r h_2(1/r)/(2(r-1))$. For three parties the rate is $0.6887218755\ldots$, improving the $0.6432719542\ldots$ construction of Smolin, Verstraete and Winter. A weak local measurement transfers excitation weight to the vacuum. Coherent decoding extracts a common index and returns a prescribed pure state for the next step. Balancing the parties' roles yields a loss of $O_{r,c}(n^{3/5}(\ln n)^{2/5})$ bits at trace distance at most $n^{-c}$. We prove that $R_r$ is the supremum assigned by a specific recursion of the Salek--Winter rate formula with single-copy instruments, including joint coding across independent factors. This restriction concerns the formula. The unrestricted tripartite rate remains between $R_3$ and $\tfrac12\log_2 3$.
+We construct a trace-preserving LOCC protocol that distils GHZ states from the symmetric $r$-party W state at the asymptotic rate $R_r=r h_2(1/r)/(2(r-1))$. For three parties the rate is $0.6887218755\ldots$, improving the $0.6432719542\ldots$ construction of Smolin, Verstraete and Winter. A weak local measurement transfers excitation weight to the vacuum. Coherent decoding extracts a common index and returns a prescribed pure state for the next step. Balancing the parties' roles yields a loss of $O_{r,c}(n^{3/5}(\ln n)^{2/5})$ bits at trace distance at most $n^{-c}$. We prove that $R_r$ is the supremum assigned by a specific recursion of the Salek--Winter rate formula with single-copy instruments, including joint coding across independent factors. The unrestricted tripartite rate remains between $R_3$ and $\tfrac12\log_2 3$.
 \end{minipage}
 
 \section{Problem and results}\label{sec:intro}
@@ -72,14 +73,14 @@ How much GHZ entanglement can be recovered from many copies of a W state when th
  \ket{W_r}=\frac{1}{\sqrt r}\sum_{i=1}^r\ket{e_i},
  \qquad \ket{G_d}=\frac{1}{\sqrt d}\sum_{k=1}^d\ket{k}^{\otimes r}.
 \]
-We also use state symbols for the corresponding density operators. A GHZ bit is $G_2$. Define $\Dist(\psi)$ as the supremum of rates $R$ for which trace-preserving local operations and classical communication (LOCC) convert $\psi^{\otimes n}$ into $\lfloor nR\rfloor$ GHZ bits with vanishing trace distance on the full target. We use finitely many rounds at each $n$ and no initially shared ancillary state. We write $\td(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$, use entropies in bits unless specified, and denote binary entropy by $h_2$.
+We also use state symbols for the corresponding density operators. A GHZ bit is $G_2$. Define $\Dist(\psi)$ as the supremum of rates $R\ge0$ for which trace-preserving local operations and classical communication (LOCC) convert $\psi^{\otimes n}$ into $\lfloor nR\rfloor$ GHZ bits with vanishing trace distance on the full target. We use finitely many rounds at each $n$ and no initially shared ancillary state. A broadcast counts as one public message, irrespective of its bit length. We write $\td(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$, use entropies in bits unless specified, and denote binary entropy by $h_2$.
 
 \begin{theorem}[Reliable distillation]\label{thm:ach}
 For every $r\ge3$,
 \begin{equation}\label{eq:result}
  \boxed{\displaystyle\Dist(W_r)\ge R_r:=\frac{r}{2(r-1)}\,h_2(1/r).}
 \end{equation}
-Every strictly smaller rate is achievable with a number of broadcasts independent of $n$. For fixed $r$ and $c>0$, at all sufficiently large $n$ one can obtain $m_n$ bits at trace distance at most $n^{-c}$ using $O_r((n/\ln n)^{1/5})$ broadcasts, where
+Every rate $0\le R<R_r$ is achievable with a number of broadcasts independent of $n$. For fixed $r$ and $c>0$, at all sufficiently large $n$ one can obtain $m_n$ bits at trace distance at most $n^{-c}$ using $O_r((n/\ln n)^{1/5})$ broadcasts, where
 \begin{equation}\label{eq:finite}
  m_n\ge nR_r-O_{r,c}\!\left(n^{3/5}(\ln n)^{2/5}\right).
 \end{equation}
@@ -129,7 +130,7 @@ Section~\ref{sec:code} proves a coding inequality for a single sender. Section~\
 \section{A coherent code for one sender}\label{sec:code}
 We use the ideas of compression with quantum side information \cite{DW}, gentle decoding \cite{Winter} and coherent distillation \cite{SVW,SW}. We need a bound on the \emph{joint} state of the extracted GHZ register and the reusable quantum systems. Different positions in the code may have different input states.
 
-Consider a single sender and $N$ independent pure inputs. On position $\nu$ the sender can locally produce, by an isometry,
+Consider a single sender and $N\ge1$ independent pure inputs. On position $\nu$ the sender can locally produce, by an isometry,
 \begin{equation}\label{eq:instrument}
  B_\nu^{-1/2}\sum_{x\in\calX_\nu}\ket{x}_{\rm flag}\ket{\phi_{\nu,x}},
  \qquad |\calX_\nu|=B_\nu\ge 2,
@@ -154,7 +155,13 @@ For every integer $1\le M\le L$ and real thresholds $a_j$, there is a trace-pres
  \qquad e_j=2\Pr\!\left\{\sum_\nu Z_{j,\nu}<a_j\right\}
               +\frac{4(M-1)e^{-a_j}}{1-L^{-1}},
 \end{equation}
-where $j$ runs over receivers. For $M=1$ the residual is recoverable exactly. For identical inputs, $M=2^{\lfloor NR\rfloor}$ gives vanishing error for every $0\le R<\min_j\chi_j$.
+where $j$ runs over receivers. For $M=1$ the residual is recoverable exactly.
+
+For fixed $r$, suppose that in each block of length $N$ the inputs and their instruments are drawn in a prescribed order from a fixed finite list of types satisfying \eqref{eq:instrument}. Then $M=2^{\lfloor NR\rfloor}$ gives vanishing error for every
+\[
+ 0\le R<\liminf_{N\to\infty}\min_j\frac1N\sum_{\nu=1}^N\chi_{j,\nu}.
+\]
+In particular the threshold for identical inputs is $\min_j\chi_j$.
 \end{lemma}
 
 \begin{proof}
@@ -199,9 +206,11 @@ where $\epsilon_j=M^{-1}\sum_k(1-\Tr\rho_{j,w_k}\Lambda_{j,k})$ is the error in 
 
 Each party now controls its own factor of $\bigotimes_\nu U_{\nu,(w_k)_\nu}$ on its local index $k$. Every index specifies a word. Any work register for computing it is uncomputed from the index and the public bin. The ideal vector becomes the same target for every full bin. Contractivity, convexity of trace distance and concavity of the square root give \eqref{eq:err} after discarding the public record. For $M=1$ the sender can simply announce the whole word.
 
-\lead{5. Fixed rates.}
-On identical inputs the classical--quantum mutual information obeys $\chi_j\le H(X)=\log_2 B$. At any positive rate with a strict margin, the tail probability is at most $M/B^N$ and decays exponentially. Taking $a_j$ halfway between $\ln M$ and $N(\ln 2)\chi_j$ makes the second term of $e_j$ vanish and the first tend to zero by the law of large numbers. No divisibility assumption on $B$ is needed.
+\lead{5. Fixed rates with varying inputs.}
+Write $s_j=(\ln2)\sum_\nu\chi_{j,\nu}$. The information in a classical flag is at most its entropy, so $s_j\le\ln L$. For a positive rate as above there is a $\delta>0$ with $\ln M+2N\delta\le\min_j s_j$ for all sufficiently large $N$. Thus the tail probability is at most $M/L\le e^{-2N\delta}$. Set $a_j=(\ln M+s_j)/2$. The packing term in \eqref{eq:err} is at most $8e^{-N\delta}$. Each type has finite spectral variance, so independence gives $\Var(\sum_\nu Z_{j,\nu})\le N V$ for a common constant $V$. Chebyshev's inequality bounds the lower-tail probability by $V/(N\delta^2)$. No divisibility assumption is needed.
 \end{proof}
+
+The product assumption in Lemma~\ref{lem:code} is imposed on the ideal input of a step. If the actual input, including any earlier outputs, is within trace distance $\eta$ of that ideal state, applying the same channel increases the error bound by at most $\eta$ by contractivity. No product assumption is needed on the actual input.
 
 \section{Weak measurements and the limiting rate}\label{sec:lower}
 For $a_i\ge0$ with $b=\sum_i a_i\le1$, write
@@ -229,7 +238,7 @@ Choose a party $i$ and decrease its weight by $\eta$, with $0<\eta\le a_i$. Put 
  0 & \sqrt{1-u}
  \end{pmatrix},\qquad \qb^2=-1 .
 \end{equation}
-The two effects sum to the identity. After normalization the vacuum amplitude is $\sqrt{1-b}\pm\qb\sqrt\eta$ and the excitation amplitudes are $\sqrt{a'_j}$. In particular each outcome has probability $1/2$. For $\theta_\pm=\arg(\sqrt{1-b}\pm\qb\sqrt\eta)$ put $D_\pm=\diag(1,e^{\qb\theta_\pm})$. Take the sender factor of $U_\pm$ to be $e^{-\qb\theta_\pm}D_\pm$ and every other factor to be $D_\pm$. This choice fixes the relative phase of the two branches. Equivalently the sender can implement the scalar by phasing its flag. Corrections are applied \emph{after} coherent decoding.
+Indeed $K_+^\dagger K_++K_-^\dagger K_-=I$. After normalization the vacuum amplitude is $\sqrt{1-b}\pm\qb\sqrt\eta$ and the excitation amplitudes are $\sqrt{a'_j}$. In particular each outcome has probability $1/2$. For $\theta_\pm=\arg(\sqrt{1-b}\pm\qb\sqrt\eta)$ put $D_\pm=\diag(1,e^{\qb\theta_\pm})$. Take the sender factor of $U_\pm$ to be $e^{-\qb\theta_\pm}D_\pm$ and every other factor to be $D_\pm$. This choice fixes the relative phase of the two branches. Equivalently the sender can implement the scalar by phasing its flag. Corrections are applied \emph{after} coherent decoding.
 
 The receiver's average marginal is unchanged by the trace-preserving local operation at the sender. Its conditional entropy on each branch is $S_j(a')$. Lemma~\ref{lem:code} thus gives any positive rate strictly below
 \begin{equation}\label{eq:step}
@@ -237,7 +246,7 @@ The receiver's average marginal is unchanged by the trace-preserving local opera
 \end{equation}
 while retaining one copy of $\psi(a')$ per input, up to vanishing joint error.
 
-Compose a fixed finite sequence of these codes. At each step the previous GHZ registers are left untouched. If the current state is at distance $\delta$ from the ideal joint state and the next channel has error $\epsilon$ on that ideal input, its actual output has error at most $\delta+\epsilon$ by contractivity. No independence assumption on the actual residuals is required.
+In a sequence of codes leave the earlier GHZ registers untouched. The preceding contractivity argument bounds the final joint error by the sum of the ideal step errors.
 
 \subsection{The small-step limit}
 
@@ -255,7 +264,7 @@ Summing over $r$ senders and $\ell=q,\ldots,m-1$ telescopes. The sum of separate
  \ \xrightarrow[\ m=q^2\ ]{q\to\infty}\ %
  \frac{r}{2(r-1)}\, f((r-1)x_0^2).
 \end{equation}
-For a strictly smaller target choose a finite schedule whose sum exceeds it, and distribute part of the excess over the positive steps as strict coding margins. The number of broadcasts is now fixed. At sufficiently large block length the remaining margin absorbs integer rounding, and the sum of the step errors vanishes. Taking $x_0=1/r$ proves \eqref{eq:result}.
+For a strictly smaller target choose a finite schedule whose sum exceeds it, and distribute part of the excess over the positive steps as strict coding margins. The number of broadcasts is now fixed. For sufficiently large block length the remaining margin absorbs integer rounding. Discard any surplus GHZ bits. The sum of the step errors vanishes. Taking $x_0=1/r$ proves \eqref{eq:result}.
 
 \subsection{What separate coding can achieve}
 For an individual decrease call the right side of \eqref{eq:step} its \emph{separate credit}. This term denotes an asymptotic yield assigned to a step.
@@ -280,7 +289,7 @@ For the first inequality use $s-y\ge(r-2)s/(r-1)$ and monotonicity of $D f'(D)$.
 
 \section{Balancing the receivers}\label{sec:balance}
 \subsection{From a minimum to an average}
-A \emph{sweep} takes every weight from $x$ to $y$, $0\le y<x\le 1/r$, by one decrease per party. To balance the receivers, initially assign equal fractions of the input to all orders of the parties. At position $k+1$, group together all classes with the same sender $i$. Code their independent flags jointly by Lemma~\ref{lem:code}. Permutations fixing $i$ act transitively on its receivers. Hence each receiver obtains the same total Holevo information in this group.
+A \emph{sweep} takes every weight from $x$ to $y$, $0\le y<x\le 1/r$, by one decrease per party. To balance the receivers, initially assign equal fractions of the input to all orders of the parties. At position $k+1$, group together all classes with the same sender $i$. Code their independent flags jointly by the finite-list statement of Lemma~\ref{lem:code}. For fixed $r$ an equal allocation discards fewer than $r!$ copies and incurs a vanishing fractional loss. Permutations fixing $i$ act transitively on its receivers. Hence each receiver obtains the same total Holevo information in this group.
 
 More explicitly, put $b=r-1$. Of the $b$ receivers, $k$ already have weight $y$, and $b-k$ still have weight $x$. Their losses depend only on which of these two sets they belong to. For each sender, a given receiver has already moved in a fraction $k/b$ of that sender's classes. Consequently the credit per input at this position, summed over senders, is the mean of the $b$ receiver losses in one order. With rational fractions this can be implemented on equal repetitions of a product letter. All classes return to the same symmetric state after a sweep. We will reduce the number of orders in Section~\ref{sec:finite}.
 
@@ -371,7 +380,7 @@ The two-sided estimate concerns ideal sweep credits. It gives no lower bound on 
 The finite bound can be made uniform in the number of parties. In particular, implementing balanced roles does not require one copy of each of the $r!$ orders.
 
 \begin{theorem}[Uniform estimate]\label{thm:uniform}
-For every $c>0$ there is a constant $C_c$ such that for integers $n\ge 2$, $r\ge3$, one can distil $m$ GHZ bits from $W_r^{\otimes n}$ with trace distance at most $n^{-c}$ and
+For every $c>0$ there is a constant $C_c$ such that for integers $n\ge 2$, $r\ge3$, one can distil $m\in\mathbb Z_{\ge0}$ GHZ bits from $W_r^{\otimes n}$ with trace distance at most $n^{-c}$ and
 \begin{equation}\label{eq:uniform}
  m\ \ge\ n R_r\left[1-C_c\left(\frac{r^3\ln n}{n}\right)^{2/5}\right].
 \end{equation}
@@ -392,7 +401,7 @@ For an order $\pi$, encode the indicators
  v_{kij}=u_{ki}\mathbf 1_{\{\pi^{-1}(j)\le k\}},
  \qquad 0\le k<r,\quad i\ne j .
 \]
-There are $r^2+r^2(r-1)=r^3$ coordinates. Their means under a uniform order are $1/r$ and $k/[r(r-1)]$, respectively. These means are sufficient for the balancing argument of Section~\ref{sec:balance}. By Carath\'eodory's theorem they are reproduced by weights $\lambda_\pi$ on at most $r^3+1$ orders. Indeed, from any longer convex combination one can remove a term by varying the coefficients along an affine dependence until a coefficient first vanishes.
+There are $r^2+r^2(r-1)=r^3$ coordinates. Their means under a uniform order are $1/r$ and $k/[r(r-1)]$, respectively. Their ratio $k/(r-1)$ is the conditional fraction of orders in which receiver $j$ has already moved, given the sender $i$ at position $k+1$. Since the two possible receiver losses depend only on this event at fixed $k$, these means suffice for Section~\ref{sec:balance}. By Carath\'eodory's theorem these means are reproduced by weights $\lambda_\pi$ on at most $r^3+1$ orders. Indeed, from any longer convex combination one can remove a term by varying the coefficients along an affine dependence until a coefficient first vanishes.
 
 Use $n_\pi=\lfloor n\lambda_\pi\rfloor$ copies in order $\pi$ and discard the remaining inputs. Use this same allocation at every sweep. For each position and sender there is one code on $N=\sum_\pi n_\pi u_{ki}\le n/r$ independent binary flags. Empty groups have zero yield. The flags in a group need not have identical conditional states. On the ideal residual input they have the product form required by Lemma~\ref{lem:code}.
 
@@ -423,7 +432,8 @@ In a nonempty group put $s_j=\sum_\nu\EE Z_{j,\nu}$. The sum of variances is at 
  t_\ell=C_p\left[(\ln r)\sqrt{\frac{n\ln n}{r^3 T}}+L_\ell\ln n\right],
  \qquad a_j=s_j-t_\ell .
 \]
-Bernstein's inequality for independent bounded summands gives a lower-tail probability at most $\exp[-t_\ell^2/(2V_*+2K_*t_\ell/3)]\le n^{-p}$ for sufficiently large $C_p$. Let the number of bits be
+Choose $C_p$ large enough that $t_\ell^2\ge4pV_*\ln n$ and $t_\ell\ge(4p/3)K_*\ln n$. The first term in brackets ensures the former and the second ensures the latter. Bernstein's inequality for independent bounded summands then gives a lower-tail probability at most
+$\exp[-t_\ell^2/(2V_*+2K_*t_\ell/3)]\le n^{-p}$. Let the number of bits be
 \begin{equation}\label{eq:rounding}
  m_{\rm group}=\max\left\{0,\left\lfloor
  \frac{\min_j s_j-t_\ell-(p+1)\ln n}{\ln 2}
@@ -461,7 +471,7 @@ We specify the recursion motivated by \cite[Remark~14]{SW}. Its state is a finit
 \item Continue on the conditional pure factors, averaging future credits with the Born probabilities. Subsequent choices may depend on the history. A stage can instead measure and announce the outcomes for zero credit. This allows one to skip a negative credit. If only some factors are announced, process them as a separate zero-credit stage.
 \item Local changes of basis and local isometries on individual factors are free. One may discard factors, split classes into proportions and regroup independent inputs. Previously counted GHZ bits are set aside. At termination unused factors receive zero credit.
 \end{itemize}
-Take finite recursions and their supremum per original input, with linear weighting for time sharing and conditional classes. This rule also covers pairing independent members of different classes after sorting by previous outcomes. The instrument on a factor always acts on that factor alone. A joint decoder is permitted by the formula. A change of tensor factorization by a unitary coupling different copies, a general block instrument or an extra conversion rule for leftovers is outside the definition. Our upper bound is an inequality for this recursion. Its attainment uses the explicit protocol of Sections~\ref{sec:code}--\ref{sec:lower}.
+Take the supremum over finite recursions of the expected total credit per original input, with linear weighting for time sharing and conditional classes. This rule also covers pairing independent members of different classes after sorting by previous outcomes. The instrument on a factor always acts on that factor alone. A joint decoder is permitted by the formula. A change of tensor factorization by a unitary coupling different copies, a general block instrument or an extra conversion rule for leftovers is outside the definition. Our upper bound is an inequality for this recursion. Its attainment uses the explicit protocol of Sections~\ref{sec:code}--\ref{sec:lower}.
 
 \lead{One sender and a caution about pooling.}
 If only $i$ has a nonconstant outcome and all others use the identity, the constraints with $L=\{i\}$ give $R_i\ge\max_{j\ne i} S(X_i\mid B_j)$. This choice and zero rates for other parties satisfy every constraint. Thus $g=\min_{j\ne i} I(X_i:B_j)$. For a product input the minimum is taken \emph{after} summing the mutual informations.
@@ -508,11 +518,11 @@ For any pure instrument at party $i$, the W input admits conditional residual pa
 In particular $\Wpotential$ is nonincreasing on average along this evolution.
 \end{lemma}
 \begin{proof}
-We give the relevant part of the one-party calculation of \cite[Theorem~1]{KT}. Use a local output basis in which the two columns of a branch map are $(\alpha,0)$ and $(\beta,\gamma)$, padding by zeros if necessary. A zero first column allows any choice aligning the second in this two-dimensional space. The vacuum amplitude becomes $\alpha\sqrt{1-\sum_j a_j}+\beta\sqrt{a_i}$. The other amplitudes come from orthogonal excitation vectors, so for a branch of probability $p>0$ the weights, up to local phases, are
+We give the relevant part of the one-party calculation of \cite[Theorem~1]{KT}. Use a local output basis in which the two columns of a branch map are $(\alpha,0)$ and $(\beta,\gamma)$, padding by zeros if necessary. If the first column vanishes, align the second with the second basis vector so that $\alpha=\beta=0$. A positive-probability branch of this kind is product. The vacuum amplitude becomes $\alpha\sqrt{1-\sum_j a_j}+\beta\sqrt{a_i}$. The other amplitudes come from orthogonal excitation vectors, so for a branch of probability $p>0$ the weights, up to local phases, are
 \[
  a'_i=a_i|\gamma|^2/p,\qquad a'_j=a_j|\alpha|^2/p\quad (j\ne i).
 \]
-All subsequent maps are expressed in the corresponding local bases. In particular, if phases are removed, subsequent maps must be transformed as well.
+These are coordinates for describing a physical branch. If a basis change sends a local vector $v$ to $Uv$, a subsequent fixed map $M$ on it has matrix $MU^\dagger$ in these input coordinates. In particular removing phases in the representation leaves the physical instrument unchanged.
 
 If the other weights all vanish, the state is product and the claim is immediate. Otherwise $p\ge|\alpha|^2\sum_{j\ne i}a_j$, so no zero-probability branch contributes to $\sum|\alpha|^2$. Completeness gives
 \[
@@ -533,13 +543,21 @@ Summing counts each $R_i$ exactly $r-1$ times. Thus
  (r-1)g\le C(X,B):=\sum_i H(X_i)-H(X)+\sum_i[S(B_i\mid X_i)-S(B_i\mid X)] .
 \end{equation}
 
-First consider a single factor. In the analysis, apply its parties' instruments in a fixed order. The maps on distinct sites commute, and the choices were fixed before the stage. Let $Y_i$ be the outcomes before party $i$ and $A_i$ its quantum register just before it acts. Forgetting $Y_i$ restores its initial marginal. Summing the left side of \eqref{eq:local} conditionally at each step counts all entropy losses except the senders' own. The result is
+First consider a single factor. In the analysis, apply its parties' instruments in a fixed order. The maps on distinct sites commute, and the choices were fixed before the stage. Let $Y_i$ be the outcomes before party $i$ and $A_i$ its quantum register just before it acts. Forgetting $Y_i$ restores its initial marginal. For party $j$ let $T_{jk}$ be its average entropy conditioned on the first $k$ outcomes, using the order $1,\ldots,r$. Its total loss is
+\[
+ \sum_{k=1}^r(T_{j,k-1}-T_{jk})=S(A_j)-S(B_j\mid X).
+\]
+The term at $k=j$ is $S(A_j\mid Y_j)-S(B_j\mid X_jY_j)$. Removing this term for each $j$ gives exactly the sum of the conditional left sides of \eqref{eq:local}, namely
 \begin{align*}
  L_{\rm rec}
  &=\sum_i[S(A_i)-S(B_i\mid X)]
        -\sum_i[S(A_i\mid Y_i)-S(B_i\mid X_i Y_i)] .
 \end{align*}
-In this expression later trace-preserving operations, with outcomes forgotten, leave the earlier parties' conditional marginals unchanged. Since $\sum_i H(X_i)-H(X)=\sum_i I(Y_i:X_i)$, the chain rule gives
+Now $S(A_i)-S(A_i\mid Y_i)=I(Y_i:A_i)$ and
+\[
+ I(Y_i:X_i B_i)=I(Y_i:X_i)+S(B_i\mid X_i)-S(B_i\mid X_iY_i).
+\]
+Since $\sum_i H(X_i)-H(X)=\sum_i I(Y_i:X_i)$, subtracting the right side of \eqref{eq:simult} gives
 \begin{equation}\label{eq:dpi}
  L_{\rm rec}-C(X,B)=
  \sum_i\big[I(Y_i:A_i)-I(Y_i:X_i B_i)\big]\ge0 .
@@ -552,7 +570,11 @@ For independent factors indexed by $f$, the classical--quantum state of $X,B$ is
  (r-1)g_{\rm joint}\le \sum_f C(X^f,B^f)
  \le (r-1)\sum_f[\Wpotential(a^f)-\EE\Wpotential((a^f)')].
 \]
-No decomposition of the optimizer is used. Announced stages obey the same potential bound by Lemma~\ref{lem:loc}. Since the sum of potentials is unchanged by regrouping and linear in class multiplicities, iteration bounds the total expected credit by the starting potential. Equation~\eqref{eq:Vsym} gives $R_r$ per symmetric input. Conversely the single-sender formula gives precisely \eqref{eq:step}, and \eqref{eq:integralrate} approaches $R_r$.
+No decomposition of the optimizer is used. Announced stages obey the same potential bound by Lemma~\ref{lem:loc}. For $N_0$ original inputs, let $n_f$ denote the multiplicity of class $f$ at a given history and put $p_f=n_f/N_0$. The current potential per original input is $\Phi=\sum_f p_f\Wpotential(a^f)$. The weights can sum to less than one after discards. Dividing the stage bound by $N_0$ and retaining unselected factors on both sides gives
+\[
+ \frac{g_{\rm stage}}{N_0}+\EE[\Phi_{\rm next}\mid\text{history}]\le\Phi.
+\]
+Regrouping does not change $\Phi$. Taking expectations and summing over stages bounds the total expected credit per original input by the initial potential per input. Equation~\eqref{eq:Vsym} gives $R_r$ per symmetric input. Conversely the single-sender formula gives precisely \eqref{eq:step}, and \eqref{eq:integralrate} approaches $R_r$.
 \end{proof}
 
 \subsection{An operational interpretation of the potential}
@@ -591,7 +613,12 @@ In particular $z(v)\ge0$. We claim
  U_i(A,sb)&=\int_{m(v)>0}\frac{m(v)}{v}\, K_{z(v)}(A,sv)\,\rd v,\label{eq:rep}\\
  K_z(A,X)&=w(X(P+zX))-\frac{w((1+z)XP)}{1+z},\qquad P=\min\{A,X\}.\label{eq:kernel}
 \end{align}
-To see this take $s>0$ and evaluate the derivative of $J-S_i$ along the common height $t=sv$. The own-coordinate derivative of the distinguished party cancels. Each of the $m(v)$ other moving coordinates equals $X=sv$, and the sum of weights other than this coordinate is $P+zX$. Its contribution to the derivative of $J$ is $(P+zX)f'(X(P+zX))$. Its contribution to the derivative of $S_i$ is $P f'((1+z)XP)$. Multiplication by $\rd t=s\,\rd v$ gives \eqref{eq:rep}. At zero arguments use the continuous form in \eqref{eq:kernel}. The case $s=0$ follows directly. Both determinant arguments lie in $[0,1/4]$, since the truncated weights have sum at most one.
+To see this, write \eqref{eq:J} as an integral over heights,
+\[
+ J(a)=\int_0^\infty\sum_{j:a_j>t} b_j(t) f'(t b_j(t))\,\rd t,
+ \qquad b_j(t)=\sum_{k\ne j}\min(a_k,t).
+\]
+Integrate the derivative of $S_i(a(t))$ along the same path, starting at zero. This is legitimate on every piece away from zero and then by an improper limit. Its own-coordinate contribution cancels the $j=i$ summand. Take $s>0$ and put $t=sv$. Each of the $m(v)$ other moving coordinates equals $X=sv$, and the sum of weights other than this coordinate is $P+zX$. Its contribution to the derivative of $J$ is $(P+zX)f'(X(P+zX))$. Its contribution to the derivative of $S_i$ is $P f'((1+z)XP)$. Since $\rd t=s\,\rd v=X\,\rd v/v$, the difference of these contributions becomes $K_{z(v)}(A,X)\,\rd v/v$, giving \eqref{eq:rep}. At zero arguments use the continuous form in \eqref{eq:kernel}. The case $s=0$ follows directly. Both determinant arguments lie in $[0,1/4]$, since the truncated weights have sum at most one.
 
 For each fixed $v$ with $m(v)>0$ the change $(A,s)\mapsto(A,X)=(A,sv)$ is linear. Its domain satisfies $A+(1+z)X\le1$ since $(1+z)X=s\sum_{j\ne i}\min(b_j,v)$. We will prove the required properties of $K_z$ on this triangle.
 \subsection{A scalar inequality}
@@ -600,7 +627,7 @@ We will use $F>0$, $F$ decreasing and
  2(D-E)\big[g(E)F(D)-g(D)F(E)\big]\ge
  [h(E)-h(D)][F(E)-F(D)]
 \end{equation}
-for $0<E<D\le1/4$. We prove these assertions by comparing power series coefficients.
+for $0<E<D\le1/4$. In the Hessian calculation below the right side is the negative contribution to the determinant in absolute value. To bound it, we expand in the two spectral variables $1-4D$ and $1-4E$, remove the common quadratic zero at $D=E$, and compare coefficients.
 
 Set $v=1-4D$. Expanding the logarithmic quotient in \eqref{eq:int} and differentiating the resulting series $f'(D)=2\sum_{n\ge0}v^n/(2n+1)$ gives
 \begin{align}
@@ -631,13 +658,13 @@ increases for integers $n\ge1$, since the numerator of the difference of success
 \]
 since $b_1/b_0=6/7$ and $b_i/b_{i-1}\ge5/6$. Thus every inner term of \eqref{eq:coeffR} is at most $2b_j b_i$ and there are $i-j$ such terms. This proves \eqref{eq:scalar} by absolute convergence. The separate treatment of index zero is necessary.
 \subsection{The two-variable Hessian}
-When $A\ge X$, \eqref{eq:kernel} equals $z w((1+z)X^2)/(1+z)$ and its second derivative in $X$ is $2z F((1+z)X^2)\ge0$. For $0<A<X$ define
+First restrict to $0\le A\le X$, so that $P=A$ in \eqref{eq:kernel}. Write $H_z(A,X)$ for this restriction. For $0<A<X$ put
 \begin{gather*}
  D=X(A+zX),\qquad E=(1+z)XA,\qquad y=A/X,\\
  \Delta=h(E)-h(D),\qquad B=(1+z)g(E)-g(D),
  \qquad C=2zX^2g(D)+\Delta .
 \end{gather*}
-Then $D\ge E$ and $\partial_A K_z=-X\Delta\le0$. At $A=X$ the two formulas have matching first derivatives, including the zero derivative in $A$. The case $z=0$ has $K_z=0$. Take $z>0$ so $B>0$.
+Then $D\ge E$ and $\partial_A H_z=-X\Delta\le0$. The case $z=0$ has $K_z=0$. Take $z>0$. The positive coefficients of $g$ in \eqref{eq:series} give $g(E)\ge g(D)>0$, so $B>0$.
 
 For variations $(p,q)=(\rd A,\rd X)$ put $u=p+yq$. The second variation, first in the original variables and then in $(u,q)$, is
 \begin{align*}
@@ -655,16 +682,24 @@ where $D=(y+z)X^2$ and $E=(1+z)yX^2$. The determinant in $(u,q)$ is therefore
  &2z X^2B F(D)-C[F(E)-F(D)]\\
  &\quad=2zX^2\big[(1+z)g(E)F(D)-g(D)F(E)\big]-\Delta[F(E)-F(D)].
 \end{align*}
-By \eqref{eq:scalar} and monotonicity of $h,F$, the difference $g(E)F(D)-g(D)F(E)$ is nonnegative. Dropping the extra $z g(E)F(D)$ inside the bracket and using $zX^2\ge D-E$ gives a nonnegative determinant by \eqref{eq:scalar}. Since $X^2B>0$, the Hessian is positive semidefinite on this piece as well.
+By \eqref{eq:scalar} and monotonicity of $h,F$, the difference $g(E)F(D)-g(D)F(E)$ is nonnegative. Dropping the extra $z g(E)F(D)$ inside the bracket and using $zX^2\ge D-E$ gives a nonnegative determinant by \eqref{eq:scalar}. Since $X^2B>0$, the Hessian is positive semidefinite.
 
-On any line crossing $A=X$ the first derivatives match, so convexity holds across the interface. The argument takes derivatives only at positive determinants. In fact $g(E)$ diverges at zero, as the integral in the proof of Lemma~\ref{lem:sweep} shows. The kernel itself is continuous there because $w(0)=0$. Approximating boundary segments by interior ones extends convexity and monotonicity to the closed triangle. Integration with the nonnegative weights in \eqref{eq:rep} proves Lemma~\ref{lem:convex}.
+This proves convexity of $H_z$ in the interior by restriction to lines. At zero, $g$ diverges by the integral in Lemma~\ref{lem:sweep}, but $0\le w(D)\le f(D)$ by concavity in nats, so $w$ extends continuously by $w(0)=0$. Approximation by interior segments extends convexity and monotonicity to the closed region $0\le A\le X$, $A+(1+z)X\le1$.
+
+\lead{The join at $A=X$.}
+On the whole triangle $K_z(A,X)=H_z(\min\{A,X\},X)$. For a convex combination $(\bar A,\bar X)=\sum_l\lambda_l(A_l,X_l)$ set $P_l=\min\{A_l,X_l\}$. Since $\sum_l\lambda_l P_l\le\min\{\bar A,\bar X\}$, monotonicity and then convexity give
+\[
+ K_z(\bar A,\bar X)\le H_z\Big(\sum_l\lambda_l P_l,\bar X\Big)
+ \le \sum_l\lambda_l K_z(A_l,X_l).
+\]
+Both arguments of $H_z$ are feasible because truncation only decreases the first coordinate. The same substitution preserves monotonicity in $A$. Integration with the nonnegative weights in \eqref{eq:rep} proves Lemma~\ref{lem:convex}.
 
 \section{The remaining unrestricted gap}\label{sec:upper}
 
 For context we spell out the product-overlap argument for the unrestricted upper bound. This is a specialization of the method of Shekhar and Elkouss \cite[Lemma 8.1]{SE} with a nonuniform reference state. Multiplicativity for nonnegative states also follows from \cite{ZCH}. The proof below is self-contained.
 
 \begin{prop}[Product-overlap bound]\label{prop:upper}
-Let a trace-nonincreasing completely positive map with product Kraus operators on $W_r^{\otimes n}$ have success probability $P>0$ and normalized conditional output $\rho$. Write $F=\langle G_d|\rho|G_d\rangle$ for the conditional squared fidelity. Then
+Consider a trace-nonincreasing completely positive map admitting a finite decomposition into product Kraus operators. On input $W_r^{\otimes n}$ let its success probability be $P>0$ and its normalized conditional output be $\rho$ on the target registers. Write $F=\langle G_d|\rho|G_d\rangle$ for the conditional squared fidelity. Then
 \begin{equation}\label{eq:upper}
  P F^{r-1}\le\frac{r^n}{d^{r-1}} .
 \end{equation}
@@ -684,7 +719,7 @@ For $n$ copies, split each unit local vector into two slices according to its fi
 \]
 This includes vectors entangled across copies within each local system. Tensor products attain equality.
 
-Let $D=\diag(1-1/r,1/r)^{\otimes n}$ and $\Omega=D^{\otimes r}$. Every supported string has weight $[r^{-1}(1-1/r)^{r-1}]^n$ under $\Omega$. The maximum squared product overlap of the unnormalized $\Omega^{-1/2}W_r^{\otimes n}$ is consequently $r^n$. Refine the success map into product Kraus records $K_z=\bigotimes_i A_{iz}$, with $\sum_z K_z^\dagger K_z\le I$. Finite decompositions follow from the finite-dimensional separable Choi cone. Write
+Let $D=\diag(1-1/r,1/r)^{\otimes n}$ and $\Omega=D^{\otimes r}$. Every supported string has weight $[r^{-1}(1-1/r)^{r-1}]^n$ under $\Omega$. The maximum squared product overlap of the unnormalized $\Omega^{-1/2}W_r^{\otimes n}$ is consequently $r^n$. Refine the success map into product Kraus records $K_z=\bigotimes_i A_{iz}$, with $\sum_z K_z^\dagger K_z\le I$. Write
 \[
  y_z=K_z\ket{W_r}^{\otimes n},\quad p_z=\|y_z\|^2,\quad s_z=\Tr(K_z\Omega K_z^\dagger),
  \qquad b_{zk}=|\langle k,\ldots,k|y_z\rangle|.
@@ -701,7 +736,15 @@ For $f_z=|\langle G_d|y_z\rangle|^2$, interpolate powers $2/r$ and $2$ with weig
        \left(\sum_k b_{zk}^2\right)^{r-2}
  \le r^n s_z p_z^{r-2}.
 \]
-Take $(r-1)$st roots and sum by H\"older. Since $\sum_z f_z=PF$, $\sum_z s_z\le1$ and $\sum_z p_z=P$, division gives \eqref{eq:upper}. At $P=1$ vanishing trace-distance error implies $F\to1$.
+Take $(r-1)$st roots and sum by H\"older. Since $\sum_z f_z=PF$, $\sum_z s_z\le1$ and $\sum_z p_z=P$, division gives \eqref{eq:upper}.
+
+For a finite-round LOCC protocol, refining each local operation into Kraus outcomes gives product maps along complete histories. Their Choi operators are products across the local input--output pairs. Summation or integration gives a separable Choi operator, since the normalized separable set is compact in finite dimensions. Carath\'eodory's theorem gives a finite convex decomposition of that normalized operator into pure product states. Rescaling and vectorizing backwards yields a finite product-Kraus decomposition, also after tracing out local ancillary systems.
+
+For a trace-preserving protocol with $\td(\rho,G_d)\le\varepsilon<1$, testing the projector $G_d$ gives $F\ge1-\varepsilon$. Equation~\eqref{eq:upper} with $P=1$ yields
+\[
+ \frac{\log_2 d}{n}\le\frac{\log_2 r}{r-1}-\frac{\log_2(1-\varepsilon)}{n}.
+\]
+This proves the asymptotic bound by letting $n\to\infty$ and $\varepsilon\to0$.
 \end{proof}
 
 \lead{Check against a marginal bound.}
@@ -711,10 +754,10 @@ For three parties the same first-order constant also follows from Ishihara, Roga
 The gain in the lower bound is already visible in the two sweeps of \eqref{eq:tworound}. The potential explains the limiting yield of this construction and bounds more general single-copy instrument calculations, even with joint coding across classes. Its proof uses a specific feature of W states. On any branch, every nonsender weight changes by the same factor. A collective instrument on two or more copies can leave a residual without any such representation. Whether collective processing, a different coding formula or another use of the residual can close the gap in \eqref{eq:window} remains open. The finite-length estimate is achievable and makes no claim of an optimal finite-length scaling for LOCC.
 
 \lead{Computational checks.}
-The accompanying scripts check the numerical intervals by rational arithmetic, test coherent decoding on small blocks, compare product and separate rate programs, and check the trajectory, spectral and convexity calculations. The proofs are analytic. Floating-point tests serve to search for counterexamples.
+The accompanying scripts certify short-schedule rate intervals by rational arithmetic. They also test coherent decoding on small blocks, compare joint and separate rate programs and check the spectral, convexity and product-overlap bounds. The proofs are analytic. Floating-point tests serve to search for counterexamples.
 
 \lead{Scope of the Lean verification.}
-The accompanying Lean~4 development proves, in particular, the strict comparison $R_{\rm SVW}<R_3<\tfrac12\log_2 3$, the Kraus completeness and phase identities, the concavity of $f$, and the schedule calculation leading to \eqref{eq:integralrate} for $x_0=1/r$. The last check uses a minimum over the receivers at every step and proves that the sum eventually exceeds each $R<R_r$. It also includes the coefficient inequality \eqref{eq:coeffL}--\eqref{eq:coeffR} for all indices. These results concern mathematical components of the proofs. The full LOCC coding theorem and the full converse for the recursion have not been formalized.
+The accompanying Lean~4 development proves, in particular, the strict comparison $R_{\rm SVW}<R_3<\tfrac12\log_2 3$, the Kraus completeness and phase identities, the concavity of $f$, and the schedule calculation leading to \eqref{eq:integralrate} for $x_0=1/r$. This calculation takes a minimum over receivers at each step and verifies strict coding margins and integer rounding for each $0\le R<R_r$. Further modules verify the joint spectral estimate in \eqref{eq:gentle}, the entropy derivatives in Section~7, the coefficient comparison \eqref{eq:coeffL}--\eqref{eq:coeffR} for all indices, the infinite-series inequality \eqref{eq:scalar}, and the convexity and monotonicity of \eqref{eq:kernel} on its closed triangle. The formal proof of \eqref{eq:scalar} uses a finite-sum rearrangement described in the accompanying notes. These results concern mathematical components of the proofs. The full LOCC coding theorem and the full converse for the recursion have not been formalized.
 
 \lead{Use of generative AI.}
 Generative AI tools, including OpenAI Codex, were used extensively in developing the mathematical arguments, searching for counterexamples, checking references, writing verification code, and drafting and revising this manuscript.
