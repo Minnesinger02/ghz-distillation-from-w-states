@@ -1,0 +1,5 @@
+Path filters r=3, P=0.2222222222, F=1, 1/2, 0; mixed F=0.500000
+Path filters r=4, P=0.0312500000, F=1, 1/2, 0; mixed F=0.500000
+Path filters r=5, P=0.0032000000, F=1, 1/2, 0; mixed F=0.500000
+Checked 432 complex product records and 60 normalized events.
+Product-overlap and conditional-fidelity checks passed.

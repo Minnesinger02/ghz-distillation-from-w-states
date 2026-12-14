@@ -1,6 +1,6 @@
 # Lean 4 verification map
 
-This is a partial formalization of mathematical components of *GHZ distillation from W states by coherent weak measurements*. All declarations are in the namespace `S7`. The development uses Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The manifest fixes the transitive revisions.
+This is a partial formalization of mathematical components of *GHZ distillation from W states by coherent weak measurements*. The [proof notes](PROOFS.md) explain the schedule and a second proof of the scalar inequality. All declarations are in the namespace `S7`. The development uses Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The manifest fixes the transitive revisions.
 
 ## Replay
 
@@ -16,7 +16,7 @@ The first command retrieves compiled Mathlib dependencies. If the cache is unava
 
 The parser tests cover Lake diagnostics, reordered or missing declarations, and unexpected dependencies. Git mirror notices on the diagnostic stream remain visible and do not enter the comparison.
 
-For optional kernel replay of the local compiled declarations against their imports, run `lake env leanchecker --verbose S7`. This uses Lean's own kernel. It shares the toolchain's trust assumptions. The dependency cache and local build products are excluded from version control.
+For optional kernel replay of the local compiled declarations against their imports, run `lake env python3 replay.py` to check one module at a time. This uses Lean's own kernel. It shares the toolchain's trust assumptions. The dependency cache and local build products are excluded from version control.
 
 ## Scope
 
@@ -34,9 +34,15 @@ For optional kernel replay of the local compiled declarations against their impo
 | [Hessian.lean](S7/Hessian.lean) | `hessian_determinant` and `hessian_psd` prove the algebraic implication from (35) and the sign assumptions. | Section 7.3 |
 | [Series.lean](S7/Series.lean) | `scalar_inequality` and `series_hessian_psd` prove (35) and the nonnegativity of the displayed interior quadratic form for the actual infinite sums in (36). | Sections 7.2–7.3 |
 | [Weight.lean](S7/Weight.lean) | `w_eq_entropy` identifies the series with $D(\ln 2) f'(D)$ for $0<D<1/4$. `w_deriv` and `sh_deriv` prove both differentiations by locally uniform bounds, including the analytic extension to $D=1/4$. | Equations (10), (32) and (36) |
+| [Kernel.lean](S7/Kernel.lean) | `w_continuous` covers the singular endpoint. `dInnerK_nonneg` differentiates twice along affine paths on the inner piece. | Section 7.3 |
+| [Slab.lean](S7/Slab.lean) | `innerK_segment` and `innerK_anti` give the convexity along segments to an interior endpoint and first-coordinate monotonicity. | Section 7.3 |
+| [Triangle.lean](S7/Triangle.lean) | `kernel_convex` and `kernelK_anti` cover the closed triangle, the join at $A=X$, and $z=0$. | Equation (34) |
+| [Jensen.lean](S7/Jensen.lean) | `branch_means` covers zero-mass outcomes. `integrated_kernel_jensen` handles an integrable positive mixture. `local_receiver_bound` gives the potential accounting. | Equations (29), (33) |
+| [RateProgram.lean](S7/RateProgram.lean) | `joint_program_bound` uses the complement constraints and additive entropy expression. `receiver_dpi`, `receiver_telescope` and `total_credit_bound` check the algebra under explicit entropy hypotheses. | Equations (30)–(31) |
+| [Margins.lean](S7/Margins.lean) | `schedule_integer_targets` fixes rates with strict margins or zero yield and bounds integer rounding for all sufficiently large block lengths. `composite_distance` assumes contractive maps. | End of Section 3.2 |
 
 The rate comparison uses natural logarithms divided by `Real.log 2`. In `Step` the sender and receiver positions are indexed from zero. A stored sweep credit is a sum of entropy differences. Its operational interpretation depends on the analytic coding argument.
 
 ## Boundary of the verification
 
-The development does not define a general LOCC channel model or prove the complete coherent coding theorem. In particular it does not certify the full achievability or unrestricted converse, the uniform finite-length estimate, or the whole potential argument. The paper supplies those arguments and states the restriction on its second theorem. The named statements and definitions, rather than the number of successful checks, determine the coverage. No numerical logs are trusted by these proofs.
+The development does not define a general LOCC channel model or prove the complete coherent coding theorem. In particular it does not certify the full achievability or unrestricted converse, the uniform finite-length estimate, or the whole potential argument. In particular, the integral identity (33), integrability of its density times the kernel, quantum data processing and the information-theoretic interpretation of the margins remain analytic inputs. The paper supplies those arguments and states the restriction on its second theorem. The named statements and definitions, rather than the number of successful checks, determine the coverage. No numerical logs are trusted by these proofs.
