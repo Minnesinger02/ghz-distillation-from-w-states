@@ -24,7 +24,12 @@ For optional kernel replay of the local compiled declarations against their impo
 | [Entropy.lean](S7/Entropy.lean) | `f_mono`, `f_concave` and `f_symmetric` concern the binary entropy of the smaller eigenvalue. | Equations (10)–(11) |
 | [Step.lean](S7/Step.lean) | `sweep_credit_lower` bounds the sum over sender positions of the actual finite minima over the other positions. | Section 3.2 |
 | [Grid.lean](S7/Grid.lean) | `eventually_above` takes $b=r-1\ge2$ and proves that the sum of the separate credits with $m=q^2$ eventually exceeds every $R<R_r$. `schedule_beats_svw` specializes the existence statement to three parties. | Equation (14) with $x_0=1/r$ |
+| [Coherence.lean](S7/Coherence.lean) | `joint_recovery_bound` proves the spectral overlap estimate and the aggregate square-root error bound for subnormalized mixtures of full bins. It starts with the joint spectra and a bound on the pure-state distance. | Equations (7), (9) |
 | [Coefficients.lean](S7/Coefficients.lean) | `coefficient_comparison` proves the inequality between the two specified coefficient sums for all natural $\alpha\ge\beta$. A polynomial positivity certificate handles the exceptional index zero directly. | Equations (37)–(38) |
+| [Convolution.lean](S7/Convolution.lean) | `convolution_identity` proves that the coefficient of the product of the divided differences, written as a rectangular sum, agrees with (38). | Equation (38) |
+| [SeriesFinite.lean](S7/SeriesFinite.lean) | `trunc_bound` maps the product of two finite differences into a larger triangular sum of nonnegative terms. | Alternative proof of (35) |
+| [Hessian.lean](S7/Hessian.lean) | `hessian_determinant` and `hessian_psd` prove the algebraic implication from (35) and the sign assumptions. | Section 7.3 |
+| [Series.lean](S7/Series.lean) | `scalar_inequality` and `series_hessian_psd` prove (35) and the nonnegativity of the displayed interior quadratic form for the actual infinite sums in (36). | Sections 7.2–7.3 |
 
 The rate comparison uses natural logarithms divided by `Real.log 2`. In `Step` the sender and receiver positions are indexed from zero. A stored sweep credit is a sum of entropy differences. Its operational interpretation depends on the analytic coding argument.
 
