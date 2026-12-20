@@ -66,5 +66,9 @@ public import S7.Curvature
 public import S7.GridLoss
 public import S7.Sweep
 public import S7.SweepBounds
+public import S7.Information
+public import S7.Orders
+public import S7.ProductFlags
+public import S7.Uniform
 
 /-! Public entry point for the formalized components of the W-state paper. -/

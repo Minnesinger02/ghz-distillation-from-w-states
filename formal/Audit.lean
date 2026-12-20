@@ -113,6 +113,14 @@ import S7
 #print axioms S7.hessian_determinant
 #print axioms S7.hessian_psd
 #print axioms S7.holder_power
+#print axioms S7.mass_row
+#print axioms S7.mass_column
+#print axioms S7.joint_mass_nn
+#print axioms S7.mass_support
+#print axioms S7.spectrum_total
+#print axioms S7.information_mean
+#print axioms S7.information_exp
+#print axioms S7.information_tail
 #print axioms S7.kraus_complete
 #print axioms S7.binary_kraus_complete
 #print axioms S7.vacuum_norm
@@ -158,6 +166,10 @@ import S7
 #print axioms S7.orbit_flow
 #print axioms S7.orbit_optimal
 #print axioms S7.ordered_projection
+#print axioms S7.order_mean
+#print axioms S7.sparse_orders
+#print axioms S7.rounded_group
+#print axioms S7.rounding_cost
 #print axioms S7.complete_povm
 #print axioms S7.pgm_bound
 #print axioms S7.matrix_decoder
@@ -182,6 +194,10 @@ import S7
 #print axioms S7.speed_integral
 #print axioms S7.own_le_speed
 #print axioms S7.potential_nonneg
+#print axioms S7.product_statistic
+#print axioms S7.product_information_tail
+#print axioms S7.product_variance
+#print axioms S7.product_moment
 #print axioms S7.program_step
 #print axioms S7.flow_bound
 #print axioms S7.flow_W
@@ -308,6 +324,9 @@ import S7
 #print axioms S7.sep_drop
 #print axioms S7.unequal_upper
 #print axioms S7.unequal_optimal
+#print axioms S7.rate_floor
+#print axioms S7.balance_losses
+#print axioms S7.uniform_deficit
 #print axioms S7.ratio_coord
 #print axioms S7.ratio_optimal
 #print axioms S7.ratio_max
