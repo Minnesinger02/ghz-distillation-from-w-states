@@ -1,7 +1,12 @@
 import S7
 
+#print axioms S7.band_path
+#print axioms S7.totalOwn_nn
+#print axioms S7.partial_integrable
+#print axioms S7.geometric_path
 #print axioms S7.signed_norm
 #print axioms S7.weak_born
+#print axioms S7.weak_on
 #print axioms S7.weak_trial
 #print axioms S7.code_bins
 #print axioms S7.code_relax
@@ -17,6 +22,12 @@ import S7
 #print axioms S7.output_bits
 #print axioms S7.rate_ceiling
 #print axioms S7.three_party_ceiling
+#print axioms S7.weight_scale
+#print axioms S7.own_rate_deriv
+#print axioms S7.own_integral
+#print axioms S7.clip_valid
+#print axioms S7.clip_bound
+#print axioms S7.own_majorant
 #print axioms S7.inner_coefficient
 #print axioms S7.row_coefficient
 #print axioms S7.coefficient_comparison
@@ -56,6 +67,8 @@ import S7
 #print axioms S7.word_norm
 #print axioms S7.flag_tests
 #print axioms S7.flag_decoder
+#print axioms S7.min_is_receiver
+#print axioms S7.level_minimum
 #print axioms S7.Dmax_le
 #print axioms S7.grid_step
 #print axioms S7.grid_lower
@@ -121,6 +134,14 @@ import S7
 #print axioms S7.schedule_down
 #print axioms S7.grid_realized
 #print axioms S7.grid_optimal
+#print axioms S7.perm_valid
+#print axioms S7.perm_entropy
+#print axioms S7.perm_potential
+#print axioms S7.orbit_split
+#print axioms S7.group_step
+#print axioms S7.flow_sum
+#print axioms S7.orbit_flow
+#print axioms S7.orbit_optimal
 #print axioms S7.ordered_projection
 #print axioms S7.complete_povm
 #print axioms S7.pgm_bound
@@ -133,6 +154,13 @@ import S7
 #print axioms S7.schedule_bound
 #print axioms S7.schedule_W
 #print axioms S7.schedule_range
+#print axioms S7.pooled_append
+#print axioms S7.pooled_upper
+#print axioms S7.band_fee
+#print axioms S7.clipped_limit
+#print axioms S7.pooled_optimal
+#print axioms S7.role_equal
+#print axioms S7.role_average
 #print axioms S7.own_erase
 #print axioms S7.potential_erase
 #print axioms S7.receiver_potential
@@ -186,6 +214,11 @@ import S7
 #print axioms S7.announce_word
 #print axioms S7.step_guarantee
 #print axioms S7.reliable_schedule
+#print axioms S7.scaled_gain
+#print axioms S7.later_slope
+#print axioms S7.det_feasible
+#print axioms S7.smaller_gain
+#print axioms S7.min_change
 #print axioms S7.good_b
 #print axioms S7.good_c
 #print axioms S7.good_gc
@@ -236,6 +269,8 @@ import S7
 #print axioms S7.commonJ_equal
 #print axioms S7.potential_equal
 #print axioms S7.potential_W
+#print axioms S7.height_limit
+#print axioms S7.any_grid
 #print axioms S7.rec_split
 #print axioms S7.trial_bound
 #print axioms S7.innerK_bound_open
@@ -245,6 +280,14 @@ import S7
 #print axioms S7.kernelK_anti
 #print axioms S7.kernelK_bound
 #print axioms S7.kernel_convex
+#print axioms S7.across_tie
+#print axioms S7.low_spec
+#print axioms S7.low_eq
+#print axioms S7.low_erase
+#print axioms S7.sep_nonneg
+#print axioms S7.sep_drop
+#print axioms S7.unequal_upper
+#print axioms S7.unequal_optimal
 #print axioms S7.ratio_coord
 #print axioms S7.ratio_optimal
 #print axioms S7.ratio_max

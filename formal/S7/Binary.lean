@@ -44,17 +44,16 @@ theorem weak_born (hi : i ∈ P) (h : Valid P a) (u : ℝ)
     Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,Complex.conj_re,he,sum_erase_eq_sub hi]
   ring
 
-theorem weak_trial {g : ℝ} (h : Decrease P a b g) :
-    ∃ i ∈ P, ∃ c, Valid P c ∧ (∀ j ∈ P, c j = b j) ∧
-      Trial P a (evalAt c) (fun j => if j = i then partyS P a i - partyS P c i else 0) ∧
-      ∀ j ∈ P.erase i, g*log 2 ≤ partyS P a j - partyS P c j := by
-  obtain ⟨i,hi,hp,hb,hle,hj⟩ := h.single
+theorem weak_on (h : Valid P a) (hi : i ∈ P) (hp : 0 < a i)
+    (hb : 0 ≤ b i) (hle : b i ≤ a i) (hj : ∀ j ∈ P.erase i, b j = a j) :
+    ∃ c, Valid P c ∧ (∀ j ∈ P, c j = b j) ∧
+      Trial P a (evalAt c) (fun j => if j = i then partyS P a i - partyS P c i else 0) := by
   let u := 1 - b i/a i
   have hu : 0 ≤ u := sub_nonneg.mpr ((div_le_one hp).mpr hle)
   have hu' : u ≤ 1 := sub_le_self _ (div_nonneg hb hp.le)
   let K := weak u hu hu'
   let c := child K P i a true
-  have he (z) : born K P i a z = 1/2 := weak_born hi h.start u hu hu' z
+  have he (z) : born K P i a z = 1/2 := weak_born hi h u hu hu' z
   have hal (z) : alpha K z = 1/2 := by
     simp only [alpha,K,weak,Complex.normSq_ofReal,mul_self_sqrt (by norm_num : 0 ≤ (1/2:ℝ))]
   have hga (z) : gamma K z = (1-u)/2 := by
@@ -73,19 +72,27 @@ theorem weak_trial {g : ℝ} (h : Decrease P a b g) :
       field_simp
       ring
     next e =>
-      rw [(hj j (mem_erase.mpr ⟨e,hj'⟩)).1]
+      rw [(hj j (mem_erase.mpr ⟨e,hj'⟩))]
       ring
-  refine ⟨i,hi,c,child_valid K hi h.start true,hm,?_,?_⟩
-  · have ht := Trial.measure K (X:=fun _ => evalAt c) (D:=fun _ => 0) hi h.start
-      (fun z => by rw [← hc z]; exact .leaf (child_valid K hi h.start z))
+  refine ⟨c,child_valid K hi h true,hm,?_⟩
+  · have ht := Trial.measure K (X:=fun _ => evalAt c) (D:=fun _ => 0) hi h
+      (fun z => by rw [← hc z]; exact .leaf (child_valid K hi h z))
     have hx : mix (born K P i a) (fun _ => evalAt c) = evalAt c := by
-      funext f; rw [mix,← sum_mul,born_total K hi h.start,one_mul]
+      funext f; rw [mix,← sum_mul,born_total K hi h,one_mul]
     have ho : own K P i a (fun _ => 0) =
         fun j => if j = i then partyS P a i - partyS P c i else 0 := by
       funext j
       simp only [own,hc,Pi.zero_apply,mul_zero,sum_const_zero,add_zero,← sum_mul,
-        born_total K hi h.start,one_mul]
+        born_total K hi h,one_mul]
     rwa [hx,ho] at ht
+
+theorem weak_trial {g : ℝ} (h : Decrease P a b g) :
+    ∃ i ∈ P, ∃ c, Valid P c ∧ (∀ j ∈ P, c j = b j) ∧
+      Trial P a (evalAt c) (fun j => if j = i then partyS P a i - partyS P c i else 0) ∧
+      ∀ j ∈ P.erase i, g*log 2 ≤ partyS P a j - partyS P c j := by
+  obtain ⟨i,hi,hp,hb,hle,hj⟩ := h.single
+  obtain ⟨c,hc,hm,ht⟩ := weak_on (b:=b) h.start hi hp hb hle (fun j he => (hj j he).1)
+  refine ⟨i,hi,c,hc,hm,ht,?_⟩
   intro j hj'
   have hs : partyS P c j = partyS P b j := by
     rw [partyS,partyS,hm j (mem_of_mem_erase hj'),sum_congr rfl (fun k hk =>

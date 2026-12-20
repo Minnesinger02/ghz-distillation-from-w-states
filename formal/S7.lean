@@ -50,5 +50,16 @@ public import S7.Reliability
 public import S7.Residual
 public import S7.ScheduleCode
 public import S7.Shortfall
+public import S7.Band
+public import S7.Clipping
+public import S7.Flatten
+public import S7.Orbit
+public import S7.OrbitOptimal
+public import S7.Pooled
+public import S7.PooledOptimal
+public import S7.Secants
+public import S7.SymmetricGrid
+public import S7.Unequal
+public import S7.UnequalOptimal
 
 /-! Public entry point for the formalized components of the W-state paper. -/
