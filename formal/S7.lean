@@ -34,5 +34,14 @@ public import S7.Symmetric
 public import S7.Tree
 public import S7.WNorm
 public import S7.WTensor
+public import S7.Decoder
+public import S7.Flags
+public import S7.Joint
+public import S7.Ordered
+public import S7.POVM
+public import S7.Packing
+public import S7.Recovery
+public import S7.Sampling
+public import S7.Spectral
 
 /-! Public entry point for the formalized components of the W-state paper. -/
