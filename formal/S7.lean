@@ -19,5 +19,20 @@ public import S7.Triangle
 public import S7.Jensen
 public import S7.Heights
 public import S7.Margins
+public import S7.Binary
+public import S7.Branch
+public import S7.Converse
+public import S7.Holder
+public import S7.Invariant
+public import S7.Optimal
+public import S7.Path
+public import S7.Potential
+public import S7.Program
+public import S7.Receiver
+public import S7.Supremum
+public import S7.Symmetric
+public import S7.Tree
+public import S7.WNorm
+public import S7.WTensor
 
 /-! Public entry point for the formalized components of the W-state paper. -/
