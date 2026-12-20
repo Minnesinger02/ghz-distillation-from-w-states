@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Convex.Jensen
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-! Jensen for the integrated kernel (33) and the local update used in
-(29). The representation and its integrability are analytic inputs. -/
+(29). Heights instantiates the representation and proves integrability. -/
 @[expose] public section
 namespace S7
 open Finset MeasureTheory
