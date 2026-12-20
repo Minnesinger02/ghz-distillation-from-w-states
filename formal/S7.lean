@@ -43,5 +43,12 @@ public import S7.Packing
 public import S7.Recovery
 public import S7.Sampling
 public import S7.Spectral
+public import S7.Blocks
+public import S7.Capacity
+public import S7.Concentration
+public import S7.Reliability
+public import S7.Residual
+public import S7.ScheduleCode
+public import S7.Shortfall
 
 /-! Public entry point for the formalized components of the W-state paper. -/

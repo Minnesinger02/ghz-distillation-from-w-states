@@ -4,7 +4,7 @@ public import S7.Joint
 
 /-! One-shot joint recovery in the representation of commuting local
 algebras. The real diagonal overlap is computed in the global state.
-The final error is the pure-vector overlap bound averaged over full bins
+The final error is the Euclidean distance bound averaged over full bins
 plus the probability of the unassigned positions. -/
 @[expose] public section
 namespace S7
@@ -48,7 +48,7 @@ def realOverlap (I : JointInput F A) (L : Fin r → K → (E →L[ℂ] E)) (u : 
   avg fun k => I.ρ (u k) (branchOp I L (fun _ => k))
 
 def coherentError (I : JointInput F A) (L : Fin r → K → (E →L[ℂ] E)) (u : K → W) :=
-  Real.sqrt (1 - realOverlap I L u ^ 2)
+  Real.sqrt (2*(1-realOverlap I L u))
 
 def binRisk (F : Fin r → Flags W E n m) (L : Fin r → K → (E →L[ℂ] E)) (u : K → W) :=
   (∑ j, ∑ k, wordState (F j) (u k) (1-L j k))/(Fintype.card K:ℝ)
@@ -83,7 +83,7 @@ theorem joint_overlap [Nonempty K] (I : JointInput F A) (L : Fin r → K → (E 
     (Nat.cast_nonneg _)
   unfold coherentError
   rw [Real.sq_sqrt']
-  exact max_le (by nlinarith [sq_nonneg (1-realOverlap I L u)]) (by positivity)
+  exact max_le (by linarith) (by positivity)
 
 def decodeFee (F : Fin r → Flags W E n m) (a : Fin r → ℝ) (M : ℕ) :=
   ∑ j, (2*lowTail (F j) (a j) + 4*((M:ℝ)-1)*(Real.exp (-a j)/(1-(Fintype.card W:ℝ)⁻¹)))
