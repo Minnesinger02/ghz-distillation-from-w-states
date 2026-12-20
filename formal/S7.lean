@@ -61,5 +61,10 @@ public import S7.Secants
 public import S7.SymmetricGrid
 public import S7.Unequal
 public import S7.UnequalOptimal
+public import S7.Chords
+public import S7.Curvature
+public import S7.GridLoss
+public import S7.Sweep
+public import S7.SweepBounds
 
 /-! Public entry point for the formalized components of the W-state paper. -/

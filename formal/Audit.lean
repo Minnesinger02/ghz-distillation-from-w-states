@@ -22,6 +22,12 @@ import S7
 #print axioms S7.output_bits
 #print axioms S7.rate_ceiling
 #print axioms S7.three_party_ceiling
+#print axioms S7.scaled_deriv
+#print axioms S7.phi_derivs
+#print axioms S7.gap_order
+#print axioms S7.quad_deriv
+#print axioms S7.quad_gap
+#print axioms S7.log_gap
 #print axioms S7.weight_scale
 #print axioms S7.own_rate_deriv
 #print axioms S7.own_integral
@@ -49,6 +55,11 @@ import S7
 #print axioms S7.rectangular_layers
 #print axioms S7.convolution_identity
 #print axioms S7.convolution_le_left
+#print axioms S7.gc_bounds
+#print axioms S7.g_bounds
+#print axioms S7.curv_deriv
+#print axioms S7.curv_cont
+#print axioms S7.curv_secant
 #print axioms S7.hn_split
 #print axioms S7.hayashi_nagaoka
 #print axioms S7.support_inverse
@@ -77,6 +88,10 @@ import S7
 #print axioms S7.lowerApprox_limit
 #print axioms S7.eventually_above
 #print axioms S7.schedule_beats_svw
+#print axioms S7.grid_identity
+#print axioms S7.cube_tangent
+#print axioms S7.grid_loss_lower
+#print axioms S7.grid_loss_upper
 #print axioms S7.w_mono
 #print axioms S7.kernel_ray
 #print axioms S7.pool_cont
@@ -264,6 +279,11 @@ import S7
 #print axioms S7.schedule_flow
 #print axioms S7.recursion_optimal
 #print axioms S7.intermediate_optimal
+#print axioms S7.mesh_sums
+#print axioms S7.mesh_average
+#print axioms S7.sweep_deficit
+#print axioms S7.sweep_loss
+#print axioms S7.chord_estimate
 #print axioms S7.equal_party
 #print axioms S7.equal_speed
 #print axioms S7.commonJ_equal
