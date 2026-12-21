@@ -1,5 +1,8 @@
 import S7
 
+#print axioms S7.balanced_identity
+#print axioms S7.fractional_credit
+#print axioms S7.rounded_sweep
 #print axioms S7.band_path
 #print axioms S7.totalOwn_nn
 #print axioms S7.partial_integrable
@@ -155,6 +158,9 @@ import S7
 #print axioms S7.innerK_limit
 #print axioms S7.innerK_derivative
 #print axioms S7.dInnerK_nonneg
+#print axioms S7.sweep_orders
+#print axioms S7.charge_bound
+#print axioms S7.length_from_groups
 #print axioms S7.strict_allocation
 #print axioms S7.rounding_eventually
 #print axioms S7.sum_step_credit

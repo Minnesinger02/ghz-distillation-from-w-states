@@ -74,5 +74,7 @@ public import S7.Columns
 public import S7.FiniteLength
 public import S7.FlagBounds
 public import S7.GroupCode
+public import S7.BalancedCredit
+public import S7.LengthFromGroups
 
 /-! Public entry point for the formalized components of the W-state paper. -/
