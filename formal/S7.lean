@@ -92,5 +92,10 @@ public import S7.Recorded
 public import S7.Relative
 public import S7.Variational
 public import S7.EntropyChain
+public import S7.Binning
+public import S7.BinsDistance
+public import S7.Broadcast
+public import S7.JointTrace
+public import S7.LabelSpace
 
 /-! Public entry point for the formalized components of the W-state paper. -/
