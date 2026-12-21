@@ -107,5 +107,10 @@ public import S7.Arrays
 public import S7.LocalData
 public import S7.Site
 public import S7.Subsystem
+public import S7.QubitEntropy
+public import S7.QubitMarginal
+public import S7.WFlags
+public import S7.WVector
+public import S7.WeakMove
 
 /-! Public entry point for the formalized components of the W-state paper. -/
