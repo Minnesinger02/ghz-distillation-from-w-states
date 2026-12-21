@@ -280,6 +280,8 @@ import S7
 #print axioms S7.flow_sum
 #print axioms S7.orbit_flow
 #print axioms S7.orbit_optimal
+#print axioms S7.pooled_segment
+#print axioms S7.orbit_distillation
 #print axioms S7.ordered_projection
 #print axioms S7.order_mean
 #print axioms S7.sparse_orders
@@ -307,6 +309,8 @@ import S7
 #print axioms S7.pooled_optimal
 #print axioms S7.role_equal
 #print axioms S7.role_average
+#print axioms S7.repeated_sum
+#print axioms S7.pooled_round
 #print axioms S7.own_erase
 #print axioms S7.potential_erase
 #print axioms S7.receiver_potential
@@ -342,6 +346,9 @@ import S7
 #print axioms S7.joint_program_bound
 #print axioms S7.total_credit_bound
 #print axioms S7.complementary_gain
+#print axioms S7.zero_rate
+#print axioms S7.rate_link
+#print axioms S7.routed_rate
 #print axioms S7.log_two_pos
 #print axioms S7.entropy_one_third
 #print axioms S7.entropy_one_eighth
@@ -386,6 +393,9 @@ import S7
 #print axioms S7.effect_gap
 #print axioms S7.corrected_label
 #print axioms S7.residual_distance
+#print axioms S7.perm_move
+#print axioms S7.sender_role
+#print axioms S7.all_roles
 #print axioms S7.empty_segment
 #print axioms S7.link
 #print axioms S7.segment_trace

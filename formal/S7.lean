@@ -136,5 +136,9 @@ public import S7.Senders
 public import S7.SweepRound
 public import S7.SweepStates
 public import S7.UniformProtocol
+public import S7.OrbitProtocol
+public import S7.Pooling
+public import S7.RateSegment
+public import S7.RoleSegment
 
 /-! Public entry point for the formalized components of the W-state paper. -/
