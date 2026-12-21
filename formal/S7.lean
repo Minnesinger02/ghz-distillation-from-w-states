@@ -103,5 +103,9 @@ public import S7.TensorFlags
 public import S7.TensorKet
 public import S7.TensorLaw
 public import S7.ProductCode
+public import S7.Arrays
+public import S7.LocalData
+public import S7.Site
+public import S7.Subsystem
 
 /-! Public entry point for the formalized components of the W-state paper. -/

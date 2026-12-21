@@ -3,6 +3,11 @@ import S7
 #print axioms S7.adaptive_pos
 #print axioms S7.adaptive_linear
 #print axioms S7.adaptive_overlap
+#print axioms S7.collect_unit
+#print axioms S7.collected_slice
+#print axioms S7.collected_form
+#print axioms S7.spectral_tr
+#print axioms S7.collect_marginal
 #print axioms S7.balanced_identity
 #print axioms S7.fractional_credit
 #print axioms S7.rounded_sweep
@@ -209,6 +214,8 @@ import S7
 #print axioms S7.sweep_orders
 #print axioms S7.charge_bound
 #print axioms S7.length_from_groups
+#print axioms S7.spectral_resolution
+#print axioms S7.local_flags
 #print axioms S7.strict_allocation
 #print axioms S7.rounding_eventually
 #print axioms S7.sum_step_credit
@@ -363,6 +370,10 @@ import S7
 #print axioms S7.product_code
 #print axioms S7.compose_polynomial
 #print axioms S7.quadratic_grid
+#print axioms S7.atSite_apply
+#print axioms S7.fibre_at
+#print axioms S7.array_component
+#print axioms S7.site_commute
 #print axioms S7.blend_deriv
 #print axioms S7.slab_blend
 #print axioms S7.blend_strict
@@ -378,6 +389,11 @@ import S7
 #print axioms S7.one_step
 #print axioms S7.receivers_nonempty
 #print axioms S7.sweep_credit_lower
+#print axioms S7.slice_at
+#print axioms S7.slice_inner
+#print axioms S7.site_mono
+#print axioms S7.reduce_pos
+#print axioms S7.reduce_trace
 #print axioms S7.decrease_flow
 #print axioms S7.schedule_flow
 #print axioms S7.recursion_optimal
