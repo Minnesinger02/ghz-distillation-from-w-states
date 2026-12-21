@@ -1,5 +1,16 @@
 # Revision history
 
+## Manuscript revision 4 · 21 December 2026
+
+Tag `paper-v4`. The theorem statements, equation numbers and analytic arguments from `paper-v3` are unchanged. Section 9 and the new guide on page 19 describe the Lean development and the remaining analytic steps.
+
+- Lemma 3 now has a proof of the decoder construction from spectral data, with common bins, kernel completion and estimates for the corrected vectors.
+- The schedule calculations include the unequal case, balanced sweep bounds, sparse orders and the finite-length exponent under explicit flag and group hypotheses.
+- The instrument inequalities now lead to a supremum theorem for the real relaxation, including the case of a supplied permutation orbit.
+- The finite product-map inequality and the rate ceiling are checked from complex rows and a basis contraction test.
+
+The [verification map](formal/README.md) lists the assumptions and entry points. The eight verification programs are unchanged.
+
 ## Manuscript revision 3 · 14 December 2026
 
 The statements retain the numbering of the review copy at `paper-v2`. The main rates and the scope of both theorems are unchanged.

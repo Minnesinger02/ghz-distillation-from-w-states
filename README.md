@@ -2,9 +2,9 @@
 
 [Read the paper](paper/GHZ-from-W.pdf) · [LaTeX](paper/main.tex) · [Review guide](REVIEW.md) · [Changes](CHANGES.md) · [Citation](CITATION.md)
 
-**Manuscript revision 3 · 14 December 2026**
+**Manuscript revision 4 · 21 December 2026 · [paper-v4](https://github.com/Minnesinger02/ghz-distillation-from-w-states/tree/paper-v4)**
 
-This research repository accompanies an unpublished manuscript. It contains the analytic proofs, eight standalone Python test programs, and a partial formalization in Lean 4.
+This repository contains the manuscript, eight standalone Python test programs and [Lean 4 proofs](formal/README.md) organized by section. Page 19 of the paper explains which statements are machine-checked and which parts use analytic arguments.
 
 ## The result
 
@@ -70,6 +70,16 @@ python3 -B test_check.py
 python3 -B check.py
 ```
 
-For optional kernel replay, run `lake env python3 -B replay.py` in `formal/`. The formalization checks mathematical components, including the closed-domain convexity of the kernel and strict schedule margins. The complete quantum coding theorem, general finite-length proof and entire restricted converse remain analytic proofs.
+For kernel replay, run `lake env python3 -B replay.py` in `formal/`. The local audit covers 365 named results in 76 proof modules. It checks the axiom dependencies of each result against the recorded report.
 
-The author block is empty for review. Section 9 describes the substantial use of generative AI in developing the research and manuscript. No software or manuscript license has been assigned in this review copy.
+| Question | Lean entry point |
+| --- | --- |
+| How are the common bins and decoding effects obtained? | [`code_bins`](formal/S7/Blocks.lean) and [`residual_distance`](formal/S7/Residual.lean) |
+| What yields can a finite schedule approach? | [`reliable_schedule`](formal/S7/ScheduleCode.lean) and [`unequal_optimal`](formal/S7/UnequalOptimal.lean) |
+| How do local charges give the finite-length exponent? | [`length_from_groups`](formal/S7/LengthFromGroups.lean) |
+| What does the recursive optimization prove? | [`recursion_optimal`](formal/S7/Supremum.lean) and [`orbit_optimal`](formal/S7/OrbitOptimal.lean) |
+| How does conditional fidelity enter the upper bound? | [`product_overlap`](formal/S7/Converse.lean) and [`rate_ceiling`](formal/S7/Capacity.lean) |
+
+**Scope.** The code provides proofs in explicit spectral, operator, rate and product-map models. The physical implementation of the code, verification of the group hypotheses for the W-state protocol, quantum data processing for physical entropy data and the reduction of LOCC to product maps rely on the paper. The [verification map](formal/README.md) lists these assumptions.
+
+The author block remains empty. Section 9 describes the substantial use of generative AI in developing the research and manuscript. No software or manuscript license has been assigned to this revision.

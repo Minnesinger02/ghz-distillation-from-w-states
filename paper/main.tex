@@ -11,12 +11,12 @@
 \definecolor{rust}{HTML}{A74924}
 \usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
  pdftitle={GHZ distillation from W states by coherent weak measurements},
- pdfsubject={Quantum information theory, manuscript revision 3},pdfdisplaydoctitle=true]{hyperref}
+ pdfsubject={Quantum information theory, manuscript revision 4},pdfdisplaydoctitle=true]{hyperref}
 % Leave empty for anonymous circulation. Supply the author block before public submission.
 \newcommand{\AuthorBlock}{}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[C]{\small\sffamily\color{dimtext}GHZ distillation from W states by coherent weak measurements}
-\fancyfoot[L]{\footnotesize\sffamily\color{dimtext}Revision 3\enspace\textperiodcentered\enspace14 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{dimtext}Revision 4\enspace\textperiodcentered\enspace21 December 2026}
 \fancyfoot[C]{\small\sffamily\color{dimtext}\thepage}
 \renewcommand{\headrulewidth}{.35pt}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
@@ -757,10 +757,33 @@ The gain in the lower bound is already visible in the two sweeps of \eqref{eq:tw
 The accompanying scripts certify short-schedule rate intervals by rational arithmetic. They also test coherent decoding on small blocks, compare joint and separate rate programs and check the spectral, convexity and product-overlap bounds. The proofs are analytic. Floating-point tests serve to search for counterexamples.
 
 \lead{Scope of the Lean verification.}
-The accompanying Lean~4 development proves, in particular, the strict comparison $R_{\rm SVW}<R_3<\tfrac12\log_2 3$, the Kraus completeness and phase identities, the concavity of $f$, and the schedule calculation leading to \eqref{eq:integralrate} for $x_0=1/r$. This calculation takes a minimum over receivers at each step and verifies strict coding margins and integer rounding for each $0\le R<R_r$. Further modules verify the joint spectral estimate in \eqref{eq:gentle}, the entropy derivatives in Section~7, the coefficient comparison \eqref{eq:coeffL}--\eqref{eq:coeffR} for all indices, the infinite-series inequality \eqref{eq:scalar}, and the convexity and monotonicity of \eqref{eq:kernel} on its closed triangle. The formal proof of \eqref{eq:scalar} uses a finite-sum rearrangement described in the accompanying notes. These results concern mathematical components of the proofs. The full LOCC coding theorem and the full converse for the recursion have not been formalized.
+The accompanying Lean~4 development verifies the spectral and operator estimates for the code, the optimization of the schedule and a relaxation of the recursion, the sweep bounds, and the finite product-map inequality. The verification guide on the next page states the hypotheses at the interface with the analytic arguments. In particular, the reduction of physical protocols to these models is part of the mathematical proof in the paper. The code does not formalize a general theory of LOCC.
 
 \lead{Use of generative AI.}
 Generative AI tools, including OpenAI Codex, were used extensively in developing the mathematical arguments, searching for counterexamples, checking references, writing verification code, and drafting and revising this manuscript.
+
+\clearpage
+\section*{Guide to the Lean verification}
+\label{sec:lean}
+The \href{https://github.com/Minnesinger02/ghz-distillation-from-w-states/tree/paper-v4/formal}{companion development at tag \texttt{paper-v4}} uses Lean 4.36.0 and a pinned Mathlib revision. Import \texttt{S7} and prefix each name below with \texttt{S7.} to inspect its full statement. The source map in \texttt{formal/README.md} identifies the files and the units used in each argument.
+
+\lead{Coherent recovery (Lemma~\ref{lem:code}).}
+The input \texttt{Flags} gives the receiver ensembles, ordered conditional weights and a spectral expansion of the average. The moment and tail calculations use the product eigenvalues and squared overlaps, allowing a different ordering for each word. The proof of \texttt{code\_bins} constructs a common partition and complete local effects, including the kernel assignment. In the operator estimate, putting $R=\sqrt H$ and writing $E$ for the completed effect gives $RER=S$. The identity handles a singular $H$ without assuming an inverse on its kernel.
+
+The input \texttt{JointInput} represents local observables by commuting copies in a common algebra and requires agreement with the prescribed marginals. For pure inputs, \texttt{residual\_distance} computes the distance between the corrected vectors in orthogonal label blocks. It assumes the corrections agree on the all-correct labels, as in \eqref{eq:instrument}. The construction of the physical registers, the local implementation of the controls and the passage to trace distance for a mixture of records are given in Section~\ref{sec:code}.
+
+\lead{Rates and finite lengths (Theorems~\ref{thm:ach} and~\ref{thm:uniform}).}
+The theorem \texttt{reliable\_schedule} gives integer targets and a vanishing sum of error bounds for steps satisfying the stated information and moment conditions. The supremum of the separate schedule credits is proved in \texttt{grid\_optimal}, with \texttt{unequal\_optimal} treating Corollary~\ref{cor:unequal}. For the balanced schedule, \texttt{sweep\_loss} gives the explicit bound
+\[
+ \frac{r(x-y)^3}{48x}\le(\ln 2)E_r(x,y)\le\frac{4r(x-y)^3}{x}.
+\]
+The sparse order design and the loss from rounding are checked for a new choice of worst receiver in every group. The theorem \texttt{group\_code} uses a direct exponential moment estimate, with $t\ge 2pK_*\ln n$ in place of the second threshold condition in Section~\ref{sec:finite}. This only increases the constant. Given the one-flag and one-group bounds, \texttt{length\_from\_groups} proves the relative loss exponent and broadcast count in \eqref{eq:uniform}. The identification of those data with the physical sweeps and the choice of a common constant use the estimates in Section~\ref{sec:finite}.
+
+\lead{Restricted optimization (Theorem~\ref{thm:scope}).}
+The recursion \texttt{Flow} retains the complement constraints of \eqref{eq:sw}, an entropy chain identity and data processing as conditions on real variables. The potential bound follows from the instrument updates and the integrated kernel. The proof of \texttt{recursion\_optimal} identifies the supremum of this relaxation. The theorem \texttt{intermediate\_optimal} applies to any subclass containing the grid yields. Section~\ref{sec:formula} supplies the inclusion for physical entropy data. For Corollary~\ref{cor:orbit}, \texttt{orbit\_optimal} counts every supplied permutation and uses a geometric mesh on the capped path.
+
+\lead{Product maps (Proposition~\ref{prop:upper}).}
+The theorem \texttt{product\_overlap} proves \eqref{eq:upper} for finite arrays of complex rows. It suffices to test trace nonincrease on computational basis inputs. The conversion from finite-round LOCC to product maps via the separable Choi operator is the argument in Section~\ref{sec:upper}.
 
 \clearpage
 \begin{thebibliography}{99}\small

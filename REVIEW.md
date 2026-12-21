@@ -16,3 +16,7 @@ Please check the proof of the improvement first. It uses Sections 2 and 3 alone.
 For counterexamples, please identify the input state, party order, physical Kraus maps, conditioning convention and the first equation that fails. Complex phase corrections on one site can change how later instruments must be represented. Specify whether entropies are in bits or nats.
 
 The numerical scripts and the Lean proofs are supplementary. The central independent review questions are whether the coherent instrument can be reused with the claimed residual, whether the restricted converse bounds exactly the defined recursion, and whether an earlier work already states an equivalent reliable rate.
+
+## Matching the paper to Lean
+
+The [verification map](formal/README.md) follows the section numbers. For each result, read the input structure as well as the conclusion. In particular, check the spectral factorization in `ProductBasis`, the representation of the marginals in `JointInput`, and the local bounds passed to `length_from_groups`. For Theorem 2, check both inclusions in `intermediate_optimal` against the permitted instruments and the conditioning in (25). For Proposition 10, verify that the physical maps satisfy `basisTNI`. These checks connect the physical protocol in the manuscript to the mathematical models in the repository.
