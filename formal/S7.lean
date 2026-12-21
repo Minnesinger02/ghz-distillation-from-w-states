@@ -128,5 +128,13 @@ public import S7.CellVariance
 public import S7.GroupRound
 public import S7.Mesh
 public import S7.Threshold
+public import S7.Allocation
+public import S7.PartialRound
+public import S7.Partition
+public import S7.Routing
+public import S7.Senders
+public import S7.SweepRound
+public import S7.SweepStates
+public import S7.UniformProtocol
 
 /-! Public entry point for the formalized components of the W-state paper. -/
