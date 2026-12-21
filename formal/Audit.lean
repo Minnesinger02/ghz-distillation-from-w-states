@@ -1,5 +1,9 @@
 import S7
 
+#print axioms S7.initial_mass
+#print axioms S7.initial_valid
+#print axioms S7.initial_vector
+#print axioms S7.reliable_distillation
 #print axioms S7.adaptive_pos
 #print axioms S7.adaptive_linear
 #print axioms S7.adaptive_overlap
@@ -57,6 +61,10 @@ import S7
 #print axioms S7.quad_deriv
 #print axioms S7.quad_gap
 #print axioms S7.log_gap
+#print axioms S7.circuit_unit
+#print axioms S7.finish_delivers
+#print axioms S7.prepend_delivers
+#print axioms S7.delivers_trace
 #print axioms S7.weight_scale
 #print axioms S7.own_rate_deriv
 #print axioms S7.own_integral
@@ -201,6 +209,10 @@ import S7
 #print axioms S7.extract_code
 #print axioms S7.joint_exact
 #print axioms S7.joint_trace
+#print axioms S7.serial_eval
+#print axioms S7.asChannel_eval
+#print axioms S7.keep_apply
+#print axioms S7.keep_close
 #print axioms S7.w_continuous
 #print axioms S7.slab_det
 #print axioms S7.innerK_limit
@@ -229,6 +241,8 @@ import S7
 #print axioms S7.schedule_integer_targets
 #print axioms S7.composite_distance
 #print axioms S7.fixed_schedule_errors
+#print axioms S7.embed_eval
+#print axioms S7.execute_code
 #print axioms S7.spectral_obs
 #print axioms S7.push_pos
 #print axioms S7.channel_entropy
@@ -313,6 +327,10 @@ import S7
 #print axioms S7.strict_improvement
 #print axioms S7.open_interval
 #print axioms S7.rate_comparison
+#print axioms S7.index_valid
+#print axioms S7.index_party
+#print axioms S7.decrease_round
+#print axioms S7.schedule_realization
 #print axioms S7.det_tangent
 #print axioms S7.det_domain
 #print axioms S7.det_average
@@ -410,6 +428,8 @@ import S7
 #print axioms S7.one_step
 #print axioms S7.receivers_nonempty
 #print axioms S7.sweep_credit_lower
+#print axioms S7.entropy_range
+#print axioms S7.identical_round
 #print axioms S7.slice_at
 #print axioms S7.slice_inner
 #print axioms S7.site_mono

@@ -117,5 +117,11 @@ public import S7.LocalControls
 public import S7.Sender
 public import S7.TensorOp
 public import S7.WeakAction
+public import S7.Achievability
+public import S7.Circuit
+public import S7.Keep
+public import S7.OneRound
+public import S7.Realization
+public import S7.StepRate
 
 /-! Public entry point for the formalized components of the W-state paper. -/
