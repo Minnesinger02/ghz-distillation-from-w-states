@@ -16,6 +16,7 @@ def determinantAt (j : ι) (a : ι → ℝ) := a j*∑ k ∈ univ.erase j, a k
 structure MatchesMove (i j : ι) (a c : ι → ℝ) (F : QFlags) : Prop where
   actual : ∀ b, reduceTo j (branchKet i a c b) = spectralSum (F.p b) (F.u b)
   credit : chiNat F = partyS univ a j - partyS univ c j
+  orth : ∀ w, Orthonormal ℂ (F.u w)
   after : ∀ b k, F.p b k * (1-F.p b k) = determinantAt j c
   before : ∀ k, F.q k * (1-F.q k) = determinantAt j a
 
@@ -43,8 +44,8 @@ theorem eigen_det (a : ι → ℝ) (z : ℂ) (ha : ∀ j, 0 ≤ a j) (hz : ‖z�
   ring
 
 theorem weak_flags (h : WeakMove i a c) (hj : j ≠ i) : ∃ F, MatchesMove i j a c F := by
-  obtain ⟨F,hm,hc,hp,hq⟩ := local_flags j _ _ (branch_unit h) (weak_test h hj)
-  refine ⟨F,hm,?_,?_,?_⟩
+  obtain ⟨F,hm,hc,ho,hp,hq⟩ := local_flags j _ _ (branch_unit h) (weak_test h hj)
+  refine ⟨F,hm,?_,ho,?_,?_⟩
   · have he (b) : vonNeumann (reduceTo j (branchKet i a c b)) (reduce_pos _ _) =
         partyS univ c j :=
       w_entropy j c (fun t => (weak_valid h).nn t (mem_univ t)) (vacuum_weight h b)

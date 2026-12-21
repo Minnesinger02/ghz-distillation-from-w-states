@@ -35,6 +35,7 @@ theorem local_flags (i : ι) (x : W → Register (ι → D)) (ψ : Register (ι 
       (∀ w, reduceTo i (x w) = spectralSum (F.p w) (F.u w)) ∧
       chiNat F = vonNeumann (reduceTo i ψ) (reduce_pos _ _) -
         avg (fun w => vonNeumann (reduceTo i (x w)) (reduce_pos _ _)) ∧
+      (∀ w, Orthonormal ℂ (F.u w)) ∧
       (∀ w, ∃ e : Fin (Fintype.card D) ≃ Fin (Module.finrank ℂ (Register D)),
         ∀ j, F.p w j = (spectralData (reduceTo i (x w)) (reduce_pos _ _)).p (e j)) ∧
       ∃ e : Fin (Fintype.card D) ≃ Fin (Module.finrank ℂ (Register D)),
@@ -61,7 +62,8 @@ theorem local_flags (i : ι) (x : W → Register (ι → D)) (ψ : Register (ι 
   rw [← hd']
   let F := ordered (fun w => (P w).p) (fun w j => (P w).e j) Q.p Q.e
     (fun w => (P w).nn) hn (fun w => (P w).e.orthonormal.norm_eq_one) he
-  refine ⟨F,?_,?_,fun w => ⟨sortAt (P w).p,fun _ => rfl⟩,⟨(Fintype.equivFin _).symm,fun _ => rfl⟩⟩
+  refine ⟨F,?_,?_,fun w => (P w).e.orthonormal.comp (sortAt (P w).p) (sortAt (P w).p).injective,
+    fun w => ⟨sortAt (P w).p,fun _ => rfl⟩,⟨(Fintype.equivFin _).symm,fun _ => rfl⟩⟩
   · intro w
     exact (spectral_resolution _ (reduce_pos i (x w))).trans
       ((sortAt (P w).p).sum_comp (fun j =>

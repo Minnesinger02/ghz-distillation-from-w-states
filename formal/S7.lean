@@ -123,5 +123,10 @@ public import S7.Keep
 public import S7.OneRound
 public import S7.Realization
 public import S7.StepRate
+public import S7.CellLoss
+public import S7.CellVariance
+public import S7.GroupRound
+public import S7.Mesh
+public import S7.Threshold
 
 /-! Public entry point for the formalized components of the W-state paper. -/

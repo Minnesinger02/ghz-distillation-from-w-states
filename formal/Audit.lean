@@ -45,6 +45,17 @@ import S7
 #print axioms S7.output_bits
 #print axioms S7.rate_ceiling
 #print axioms S7.three_party_ceiling
+#print axioms S7.det_interval
+#print axioms S7.mesh_det
+#print axioms S7.final_levels
+#print axioms S7.cell_gap
+#print axioms S7.cell_credit
+#print axioms S7.mesh_eigen
+#print axioms S7.atom_nn
+#print axioms S7.atom_exponential
+#print axioms S7.cell_ratio
+#print axioms S7.cell_center
+#print axioms S7.cell_variance
 #print axioms S7.pull_one
 #print axioms S7.pull_star
 #print axioms S7.pull_mono
@@ -153,6 +164,7 @@ import S7
 #print axioms S7.grid_loss_lower
 #print axioms S7.grid_loss_upper
 #print axioms S7.group_code
+#print axioms S7.finite_group
 #print axioms S7.w_mono
 #print axioms S7.kernel_ray
 #print axioms S7.pool_cont
@@ -241,6 +253,8 @@ import S7
 #print axioms S7.schedule_integer_targets
 #print axioms S7.composite_distance
 #print axioms S7.fixed_schedule_errors
+#print axioms S7.half_log
+#print axioms S7.quadratic_cell
 #print axioms S7.embed_eval
 #print axioms S7.execute_code
 #print axioms S7.spectral_obs
@@ -473,6 +487,7 @@ import S7
 #print axioms S7.block_at
 #print axioms S7.word_inner
 #print axioms S7.word_complete
+#print axioms S7.threshold_bounds
 #print axioms S7.prepared_output
 #print axioms S7.trace_ceiling
 #print axioms S7.trState_sub
