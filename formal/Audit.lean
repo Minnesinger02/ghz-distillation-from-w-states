@@ -1,5 +1,8 @@
 import S7
 
+#print axioms S7.adaptive_pos
+#print axioms S7.adaptive_linear
+#print axioms S7.adaptive_overlap
 #print axioms S7.balanced_identity
 #print axioms S7.fractional_credit
 #print axioms S7.rounded_sweep
@@ -158,6 +161,11 @@ import S7
 #print axioms S7.innerK_limit
 #print axioms S7.innerK_derivative
 #print axioms S7.dInnerK_nonneg
+#print axioms S7.lab_nn
+#print axioms S7.initial_budget
+#print axioms S7.final_budget
+#print axioms S7.local_budget
+#print axioms S7.step_budget
 #print axioms S7.sweep_orders
 #print axioms S7.charge_bound
 #print axioms S7.length_from_groups
@@ -245,6 +253,9 @@ import S7
 #print axioms S7.packing_slack
 #print axioms S7.fee_bound
 #print axioms S7.vanishing_error
+#print axioms S7.protocol_bits
+#print axioms S7.adaptive_ceiling
+#print axioms S7.adaptive_supremum
 #print axioms S7.vector_one
 #print axioms S7.vector_norm
 #print axioms S7.test_contraction
@@ -324,6 +335,23 @@ import S7
 #print axioms S7.potential_W
 #print axioms S7.height_limit
 #print axioms S7.any_grid
+#print axioms S7.product_tangent
+#print axioms S7.restore_power
+#print axioms S7.close_add
+#print axioms S7.overlap_effect
+#print axioms S7.close_target
+#print axioms S7.target_inner
+#print axioms S7.target_unit
+#print axioms S7.output_trace
+#print axioms S7.output_overlap
+#print axioms S7.prepared_output
+#print axioms S7.trace_ceiling
+#print axioms S7.trState_sub
+#print axioms S7.trace_diagonal
+#print axioms S7.trace_pure
+#print axioms S7.basis_test
+#print axioms S7.close_spectral
+#print axioms S7.close_trace_iff
 #print axioms S7.rec_split
 #print axioms S7.trial_bound
 #print axioms S7.innerK_bound_open

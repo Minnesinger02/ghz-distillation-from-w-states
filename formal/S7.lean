@@ -76,5 +76,12 @@ public import S7.FlagBounds
 public import S7.GroupCode
 public import S7.BalancedCredit
 public import S7.LengthFromGroups
+public import S7.Adaptive
+public import S7.Laboratory
+public import S7.Reliable
+public import S7.Tangent
+public import S7.Target
+public import S7.TraceProtocol
+public import S7.TraceTests
 
 /-! Public entry point for the formalized components of the W-state paper. -/
