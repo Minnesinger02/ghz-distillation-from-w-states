@@ -70,5 +70,9 @@ public import S7.Information
 public import S7.Orders
 public import S7.ProductFlags
 public import S7.Uniform
+public import S7.Columns
+public import S7.FiniteLength
+public import S7.FlagBounds
+public import S7.GroupCode
 
 /-! Public entry point for the formalized components of the W-state paper. -/

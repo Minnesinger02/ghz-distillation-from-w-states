@@ -42,6 +42,8 @@ import S7
 #print axioms S7.spectral_distance_bound
 #print axioms S7.full_bin_bound
 #print axioms S7.joint_recovery_bound
+#print axioms S7.triangular_columns
+#print axioms S7.pure_columns
 #print axioms S7.likelihood_point
 #print axioms S7.likelihood_variance
 #print axioms S7.mgf_local
@@ -74,6 +76,14 @@ import S7
 #print axioms S7.s_mem
 #print axioms S7.f_derivative
 #print axioms S7.f_concave
+#print axioms S7.total_charge
+#print axioms S7.finite_losses
+#print axioms S7.uniform_from_sweeps
+#print axioms S7.entropy_at_det
+#print axioms S7.flag_log
+#print axioms S7.flag_mean
+#print axioms S7.sweep_log_sum
+#print axioms S7.grid_weight
 #print axioms S7.word_mono
 #print axioms S7.word_norm
 #print axioms S7.flag_tests
@@ -92,6 +102,7 @@ import S7
 #print axioms S7.cube_tangent
 #print axioms S7.grid_loss_lower
 #print axioms S7.grid_loss_upper
+#print axioms S7.group_code
 #print axioms S7.w_mono
 #print axioms S7.kernel_ray
 #print axioms S7.pool_cont
