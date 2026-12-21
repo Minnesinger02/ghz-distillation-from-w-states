@@ -112,5 +112,10 @@ public import S7.QubitMarginal
 public import S7.WFlags
 public import S7.WVector
 public import S7.WeakMove
+public import S7.Correction
+public import S7.LocalControls
+public import S7.Sender
+public import S7.TensorOp
+public import S7.WeakAction
 
 /-! Public entry point for the formalized components of the W-state paper. -/

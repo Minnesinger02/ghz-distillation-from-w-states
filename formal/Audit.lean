@@ -86,6 +86,11 @@ import S7
 #print axioms S7.rectangular_layers
 #print axioms S7.convolution_identity
 #print axioms S7.convolution_le_left
+#print axioms S7.phasor_unit
+#print axioms S7.phasor_apply
+#print axioms S7.gate_unit
+#print axioms S7.gate_single
+#print axioms S7.correct_symbol
 #print axioms S7.gc_bounds
 #print axioms S7.g_bounds
 #print axioms S7.curv_deriv
@@ -214,6 +219,8 @@ import S7
 #print axioms S7.sweep_orders
 #print axioms S7.charge_bound
 #print axioms S7.length_from_groups
+#print axioms S7.receivers_apply
+#print axioms S7.recover_word
 #print axioms S7.spectral_resolution
 #print axioms S7.local_flags
 #print axioms S7.strict_allocation
@@ -354,6 +361,10 @@ import S7
 #print axioms S7.det_feasible
 #print axioms S7.smaller_gain
 #print axioms S7.min_change
+#print axioms S7.word_norm_all
+#print axioms S7.slices_norm
+#print axioms S7.sender_eval
+#print axioms S7.block_unit
 #print axioms S7.good_b
 #print axioms S7.good_c
 #print axioms S7.good_gc
@@ -438,6 +449,10 @@ import S7
 #print axioms S7.atom_total
 #print axioms S7.atom_mean
 #print axioms S7.tensor_moment
+#print axioms S7.tensor_apply
+#print axioms S7.block_at
+#print axioms S7.word_inner
+#print axioms S7.word_complete
 #print axioms S7.prepared_output
 #print axioms S7.trace_ceiling
 #print axioms S7.trState_sub
@@ -492,6 +507,8 @@ import S7
 #print axioms S7.w_norm
 #print axioms S7.w_unit
 #print axioms S7.psi_unit
+#print axioms S7.weak_inner
+#print axioms S7.weak_action
 #print axioms S7.weak_total
 #print axioms S7.weak_valid
 #print axioms S7.tilt_zero
