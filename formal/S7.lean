@@ -83,5 +83,14 @@ public import S7.Tangent
 public import S7.Target
 public import S7.TraceProtocol
 public import S7.TraceTests
+public import S7.Channel
+public import S7.Holevo
+public import S7.OperatorEntropy
+public import S7.Quadratic
+public import S7.ReceiverInfo
+public import S7.Recorded
+public import S7.Relative
+public import S7.Variational
+public import S7.EntropyChain
 
 /-! Public entry point for the formalized components of the W-state paper. -/
