@@ -97,5 +97,11 @@ public import S7.BinsDistance
 public import S7.Broadcast
 public import S7.JointTrace
 public import S7.LabelSpace
+public import S7.DensityFlags
+public import S7.GramLaw
+public import S7.TensorFlags
+public import S7.TensorKet
+public import S7.TensorLaw
+public import S7.ProductCode
 
 /-! Public entry point for the formalized components of the W-state paper. -/

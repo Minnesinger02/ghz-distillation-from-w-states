@@ -90,6 +90,8 @@ import S7
 #print axioms S7.hayashi_nagaoka
 #print axioms S7.support_inverse
 #print axioms S7.compress_test
+#print axioms S7.ordered_state
+#print axioms S7.density_flags
 #print axioms S7.root_mem
 #print axioms S7.f_mono
 #print axioms S7.f_zero
@@ -116,6 +118,10 @@ import S7
 #print axioms S7.flag_decoder
 #print axioms S7.min_is_receiver
 #print axioms S7.level_minimum
+#print axioms S7.spectral_form
+#print axioms S7.spectral_quad
+#print axioms S7.gram_expansion
+#print axioms S7.flags_gram
 #print axioms S7.Dmax_le
 #print axioms S7.grid_step
 #print axioms S7.grid_lower
@@ -256,6 +262,9 @@ import S7
 #print axioms S7.speed_integral
 #print axioms S7.own_le_speed
 #print axioms S7.potential_nonneg
+#print axioms S7.tensor_step
+#print axioms S7.list_moment
+#print axioms S7.list_code
 #print axioms S7.product_statistic
 #print axioms S7.product_information_tail
 #print axioms S7.product_variance
@@ -394,6 +403,15 @@ import S7
 #print axioms S7.target_unit
 #print axioms S7.output_trace
 #print axioms S7.output_overlap
+#print axioms S7.tensor_gram
+#print axioms S7.tensor_inner
+#print axioms S7.tensor_unit
+#print axioms S7.tensor_orthonormal
+#print axioms S7.tensor_basis_apply
+#print axioms S7.tensor_form
+#print axioms S7.atom_total
+#print axioms S7.atom_mean
+#print axioms S7.tensor_moment
 #print axioms S7.prepared_output
 #print axioms S7.trace_ceiling
 #print axioms S7.trState_sub
