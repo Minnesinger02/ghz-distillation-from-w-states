@@ -1,5 +1,11 @@
 # Revision history
 
+## Code release `proofs-v5.1` · 22 December 2026
+
+The extension of Proposition 10 to continuous outcomes now starts with completely positive event maps. The proof constructs the trace measure and a measurable family of Kraus operators, verifies every event on inputs with an arbitrary finite reference system, and derives the adaptive bound. The proof uses the finite-dimensional density representation in [Chiribella, D'Ariano and Perinotti, Proposition 2](https://arxiv.org/abs/0810.3211v4).
+
+This adds 36 named results in ten modules for a total of 1,111 in 233 modules. The previous source modules, numerical tests and anonymous manuscript are unchanged. See the [verification map](formal/README.md) and [proof notes](formal/PROOFS.md).
+
 ## Code release `proofs-v5` · 22 December 2026
 
 The two files in `paper/` are byte-for-byte identical to the anonymous `paper-v4` snapshot. This revision updates the proofs, numerical checks and review documentation.

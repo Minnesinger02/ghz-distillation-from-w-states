@@ -26,3 +26,6 @@ The public PDF preserves the fourth revision. The [current verification map](for
 3. Compare `GHZProtocol`, `ProductOutput` and `PreparedW`. The first specifies the constructive model, the latter two give output descriptions used for upper bounds. The extension to another LOCC convention requires the two inclusions in `model_interval`.
 
 For the strict sweep refinement added in this code release, try a split arbitrarily close to the vacuum and a split close to the upper endpoint. With two parties the chord has no interior mesh point. The strict conclusion starts with three parties.
+## Proposition 10 with continuous outcomes
+
+In [CPMeasure.lean](formal/S7/CPMeasure.lean), check that complete positivity and countable additivity are properties of the given maps. In [CPRefinement.lean](formal/S7/CPRefinement.lean), verify that the Kraus family is chosen before the reference system and that each event is recovered on arbitrary matrices. In [CPHistory.lean](formal/S7/CPHistory.lean), the extra label is available to continuations in the bound. The constructive protocols require no such extra message.

@@ -2,7 +2,7 @@
 
 [Anonymous manuscript](paper/GHZ-from-W.pdf) · [LaTeX](paper/main.tex) · [Formal statements](formal/Statements.lean) · [Verification map](formal/README.md) · [Checks](checks/README.md) · [Citation](CITATION.md)
 
-**Code release `proofs-v5`** · **Manuscript [`paper-v4`](https://github.com/Minnesinger02/ghz-distillation-from-w-states/tree/paper-v4)**
+**Code release `proofs-v5.1`** · **Manuscript [`paper-v4`](https://github.com/Minnesinger02/ghz-distillation-from-w-states/tree/paper-v4)**
 
 The paper in this repository is the original anonymous fourth revision. The current code extends its verification. For the current scope of the Lean proofs, use [the verification map](formal/README.md). The guide at the end of the PDF describes the earlier snapshot.
 
@@ -40,6 +40,7 @@ The [unrestricted capacity](https://qiqc-op.com/problem/op_89a8760b846e58b1/) re
 | How does block length enter? | [Uniform protocol](formal/S7/UniformExecution.lean), [fixed and growing party counts](formal/S7/ReliableInterval.lean) |
 | Which optimization has a matching upper bound? | [Weighted classes](formal/S7/WeightedRecursion.lean), [suprema](formal/S7/PoolOptimum.lean) |
 | How is the upper bound proved? | [Product maps](formal/S7/ProductMap.lean), [adaptive local measurements](formal/S7/Adaptive.lean) |
+| How are continuous outcomes handled? | [Event maps and Kraus refinement](formal/S7/CPRefinement.lean), [histories](formal/S7/CPHistory.lean) |
 
 For fixed $r$ and $c>0$, the protocol gives at least $nR_r-O_{r,c}(n^{3/5}(\ln n)^{2/5})$ bits with trace distance at most $n^{-c}$. For growing $r$, the relative deficit tends to zero if $r^3\ln n=o(n)$. The estimates are sufficient bounds. Their optimality over LOCC is open.
 

@@ -61,6 +61,15 @@ open S7
 #check S7.product_event_bound
 #check S7.finite_output_product
 #check S7.adaptive_overlap
+#check S7.choi_ae_psd
+#check S7.choi_columns_exist
+#check S7.choi_local_refinement
+#check S7.cp_event_map
+#check S7.cp_refinement
+#check S7.cp_entangled_event
+#check S7.cp_history_adaptive
+#check S7.cp_history_overlap
+#check S7.cp_model_interval
 #check S7.model_interval
 #check S7.tripartite_interval
 
@@ -95,3 +104,7 @@ open S7
 #print S7.ProductOutput
 #print S7.OuterOutput
 #print S7.modelRates
+#print S7.CPMeasure
+#print S7.cpExtension
+#print S7.CPHistory
+#print S7.cpOutput

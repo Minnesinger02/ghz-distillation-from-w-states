@@ -99,3 +99,12 @@ A second proof covers integrable adaptive instruments. For an accepted record, l
 $$(r-1)t^{r-2}df\le r^n s+(r-2)t^{r-1}p.$$
 
 This inequality is linear in the quantities being averaged. [Laboratory.lean](S7/Laboratory.lean) shows that integrating the child reference masses cannot exceed the parent mass. [Adaptive.lean](S7/Adaptive.lean) inducts up the tree and recovers the power inequality by optimizing over $t$. The local maps may depend on their entire preceding public history.
+## From CP event maps to adaptive histories
+
+The continuous-outcome extension is used only in the upper bound. [CPMeasure.lean](S7/CPMeasure.lean) starts with linear event maps on finite matrices, countable additivity of their scalar coordinates, complete positivity, and trace nonincrease of the total map. Applying the extended map to the unnormalized maximally entangled projector gives a positive Choi matrix measure. Matrix units recover the original event map. See also the standard density representation in [Chiribella, D'Ariano and Perinotti, Proposition 2](https://arxiv.org/abs/0810.3211v4).
+
+[ChoiMeasure.lean](S7/ChoiMeasure.lean) constructs a finite scalar measure from the trace and applies Radon–Nikodym to its entries. The exceptional set for positivity must work for every vector. [ChoiPositive.lean](S7/ChoiPositive.lean) uses a countable dense sequence and closedness of the quadratic inequalities. [ChoiDensity.lean](S7/ChoiDensity.lean) takes a measurable positive representative and reshapes its square root by columns. [ChoiRecords.lean](S7/ChoiRecords.lean) adds a finite counting measure for the column label.
+
+[ChoiAction.lean](S7/ChoiAction.lean) and [ChoiAncilla.lean](S7/ChoiAncilla.lean) establish the event identities on all input matrices, including blocks of joint states with a finite reference. [ChoiStep.lean](S7/ChoiStep.lean) constructs the local operation used in the earlier adaptive model. The public statements in [CPRefinement.lean](S7/CPRefinement.lean) use one fixed family for all input and reference states.
+
+[CPHistory.lean](S7/CPHistory.lean) sums over the finite label within each original outcome. For the upper bound, later choices may depend on that label. The tree requires integrability of continuation outputs against each test. Each operation has its own finite input and output spaces. The proof allows any given measurable outcome space. To see the scope of the operational claim, compare `cpOutput` with `GHZProtocol` and the two inclusions in `model_interval`.
