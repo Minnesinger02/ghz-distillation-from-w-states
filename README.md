@@ -1,56 +1,55 @@
 # GHZ distillation from W states by coherent weak measurements
 
-[Read the paper](paper/GHZ-from-W.pdf) · [LaTeX](paper/main.tex) · [Review guide](REVIEW.md) · [Changes](CHANGES.md) · [Citation](CITATION.md)
+[Anonymous manuscript](paper/GHZ-from-W.pdf) · [LaTeX](paper/main.tex) · [Formal statements](formal/Statements.lean) · [Verification map](formal/README.md) · [Checks](checks/README.md) · [Citation](CITATION.md)
 
-**Manuscript revision 4 · 21 December 2026 · [paper-v4](https://github.com/Minnesinger02/ghz-distillation-from-w-states/tree/paper-v4)**
+**Code release `proofs-v5`** · **Manuscript [`paper-v4`](https://github.com/Minnesinger02/ghz-distillation-from-w-states/tree/paper-v4)**
 
-This repository contains the manuscript, eight standalone Python test programs and [Lean 4 proofs](formal/README.md) organized by section. Page 19 of the paper explains which statements are machine-checked and which parts use analytic arguments.
+The paper in this repository is the original anonymous fourth revision. The current code extends its verification. For the current scope of the Lean proofs, use [the verification map](formal/README.md). The guide at the end of the PDF describes the earlier snapshot.
 
-## The result
+## How much of a W state can the parties use?
 
-Starting with $n$ copies of the symmetric $r$-party W state, how many GHZ bits can be extracted with vanishing trace distance on the entire target? For $r\ge 3$ the protocol uses trace-preserving LOCC with no shared ancillary entanglement. It achieves every rate below
+In a three-party W state one party carries an excitation in a coherent superposition of three possible locations. A GHZ bit gives all three parties a coherent copy of the same label. A sender can attach a flag to its qubit, publicly announce a bin of possible flag sequences and let the other parties decode the index inside that bin. After correction the parties keep both the shared index and a W-type state with less excitation weight. They can repeat the procedure with a new sender.
 
-$$R_r=\frac{r}{2(r-1)}h_2(1/r).$$
+For $r\ge 3$, the resulting trace-preserving protocol achieves every rate strictly below
 
-A weak measurement transfers excitation weight to the vacuum. The parties decode a shared index coherently and correct the residual state so they can use it again. The three-party case illustrates the gain.
+$$R_r=\frac{r}{2(r-1)}h_2(1/r)$$
 
-| Three-party benchmark | GHZ bits per input |
+in GHZ bits per input, where $h_2$ is binary entropy in bits. The error on the entire target tends to zero. No shared entangled ancilla is supplied.
+
+| Three-party comparison | GHZ bits per input, rounded |
 | --- | ---: |
 | [Smolin, Verstraete and Winter](https://arxiv.org/abs/quant-ph/0505038), also one balanced sweep | 0.6432719543 |
 | Two balanced sweeps | 0.6737877219 |
-| Limiting lower bound in Theorem 1 | **0.6887218755** |
-| Upper bound for unrestricted protocols in Proposition 10 | 0.7924812504 |
+| Four balanced sweeps | 0.6841052525 |
+| Limiting lower bound | **0.6887218755** |
+| Unrestricted upper bound | 0.7924812504 |
 
-The [unrestricted capacity](https://qiqc-op.com/problem/op_89a8760b846e58b1/) remains open. Theorem 2 identifies the supremum assigned by a particular recursion of the [Salek–Winter formula](https://arxiv.org/abs/2008.04964) with single-copy instruments. It permits joint coding over independently measured factors and excludes operations that couple the original copies at the instrument stage.
+A concrete guarantee is $\lfloor 0.67n\rfloor$ bits with vanishing error and at most 18 public broadcasts. The exact lower bound $R_3=\tfrac34 h_2(1/3)$ is slightly **less** than its six-place display $0.688722$.
 
-For fixed $r$ and $c>0$, Theorem 6 yields $nR_r-O_{r,c}(n^{3/5}(\ln n)^{2/5})$ bits at trace distance at most $n^{-c}$. The estimate is achievable. Its optimality for general protocols is open.
+The [unrestricted capacity](https://qiqc-op.com/problem/op_89a8760b846e58b1/) remains open. Equality is proved for the supremum of credits assigned by a specific recursion of the [Salek–Winter formula](https://arxiv.org/abs/2008.04964). The recursion allows joint coding and sorting of independent residual factors. Each instrument acts on one factor at a time.
 
-## Where to start
+## Read the proofs
 
-| Goal | Files |
+| Question | Starting point |
 | --- | --- |
-| Audit the improved lower bound | [Paper](paper/GHZ-from-W.pdf), Sections 2–3, and [questions for review](REVIEW.md) |
-| Reproduce the short schedules, spectra, linear programs and separable bound | [Eight scripts and their recorded outputs](checks/README.md) |
-| Inspect the Lean statements and their hypotheses | [Verification map](formal/README.md), [proof notes](formal/PROOFS.md) and [axiom reports](formal/axioms.txt) |
-| Compare with the original review snapshot | [Revision notes](CHANGES.md) and the Git tag `paper-v2` |
+| What is proved about unrestricted conversion? | [`symmetric_results` and `tripartite_results`](formal/S7/PaperResults.lean) |
+| Can an index and a reusable state be recovered together? | [`joint_protocol_integer`](formal/S7/JointProtocol.lean) |
+| What makes the instruments local? | [`LocalPlan`](formal/S7/LocalPlan.lean), [`GHZProtocol`](formal/S7/Operational.lean) |
+| Why do two sweeps beat the earlier benchmark? | [Exact intervals](formal/S7/NumericalRates.lean), [18 broadcasts](formal/S7/ShortProtocol.lean) |
+| Does splitting a balanced sweep always help? | [Strict gain for $r\ge3$](formal/S7/Refinement.lean), [loss over a grid](formal/S7/GridInfimum.lean) |
+| How does block length enter? | [Uniform protocol](formal/S7/UniformExecution.lean), [fixed and growing party counts](formal/S7/ReliableInterval.lean) |
+| Which optimization has a matching upper bound? | [Weighted classes](formal/S7/WeightedRecursion.lean), [suprema](formal/S7/PoolOptimum.lean) |
+| How is the upper bound proved? | [Product maps](formal/S7/ProductMap.lean), [adaptive local measurements](formal/S7/Adaptive.lean) |
 
-## Reproduction
+For fixed $r$ and $c>0$, the protocol gives at least $nR_r-O_{r,c}(n^{3/5}(\ln n)^{2/5})$ bits with trace distance at most $n^{-c}$. For growing $r$, the relative deficit tends to zero if $r^3\ln n=o(n)$. The estimates are sufficient bounds. Their optimality over LOCC is open.
 
-The three parts can be run separately. With all dependencies installed, `make check` runs all three from the repository root. The Makefile writes only local build outputs. The Python and Lean checks are independent. No numerical data are imported into the Lean proofs.
+## Reproduce the results
 
-### Manuscript
+The manuscript, Python tests and Lean checks can run independently. The repository includes no precompiled proofs. Lean reads no numerical outputs.
 
-Use a full TeX Live installation with pdfLaTeX. The source has an inline bibliography and a TikZ figure. The reference PDF was built with TeX Live 2023.
+**Manuscript.** Run `make paper` from the repository root with a full TeX Live installation. The command produces `build/main.pdf` from the anonymous source using pdfLaTeX with shell escape disabled.
 
-```sh
-make paper
-```
-
-The result is `build/main.pdf`. Without Make, run `mkdir -p build` and invoke `pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build paper/main.tex` three times.
-
-### Numerical tests
-
-The pinned environment was tested with CPython 3.13.2. Keep assertions enabled.
+**Numerical tests.** The pinned environment uses CPython 3.13.2. Keep assertions enabled.
 
 ```sh
 python3 -m venv .venv
@@ -59,27 +58,18 @@ python3 -m pip install -r requirements.txt
 python3 -B checks/run.py
 ```
 
-### Lean
-
-Install Elan and Git. The toolchain and the Mathlib commit are pinned. A fresh checkout needs access to the package repositories or a local dependency cache.
+**Formal proofs.** Install Elan, Git and Python 3. The manifest pins the dependencies. The first run needs access to the repositories and binary cache or a compatible local cache.
 
 ```sh
 cd formal
 lake exe cache get
+lake build
 python3 -B test_check.py
 python3 -B check.py
+lake env lean Statements.lean
+lake env python3 -B replay.py
 ```
 
-For kernel replay, run `lake env python3 -B replay.py` in `formal/`. The local audit covers 365 named results in 76 proof modules. It checks the axiom dependencies of each result against the recorded report.
+After dependency setup, `make check` runs the paper, the nine numerical programs and the Lean inventory check. `make replay` additionally checks each local proof module with the Lean toolchain's own kernel. This last step can take much longer. See [proof notes](formal/PROOFS.md), [review questions](REVIEW.md) and [revision history](CHANGES.md).
 
-| Question | Lean entry point |
-| --- | --- |
-| How are the common bins and decoding effects obtained? | [`code_bins`](formal/S7/Blocks.lean) and [`residual_distance`](formal/S7/Residual.lean) |
-| What yields can a finite schedule approach? | [`reliable_schedule`](formal/S7/ScheduleCode.lean) and [`unequal_optimal`](formal/S7/UnequalOptimal.lean) |
-| How do local charges give the finite-length exponent? | [`length_from_groups`](formal/S7/LengthFromGroups.lean) |
-| What does the recursive optimization prove? | [`recursion_optimal`](formal/S7/Supremum.lean) and [`orbit_optimal`](formal/S7/OrbitOptimal.lean) |
-| How does conditional fidelity enter the upper bound? | [`product_overlap`](formal/S7/Converse.lean) and [`rate_ceiling`](formal/S7/Capacity.lean) |
-
-**Scope.** The code provides proofs in explicit spectral, operator, rate and product-map models. The physical implementation of the code, verification of the group hypotheses for the W-state protocol, quantum data processing for physical entropy data and the reduction of LOCC to product maps rely on the paper. The [verification map](formal/README.md) lists these assumptions.
-
-The author block remains empty. Section 9 describes the substantial use of generative AI in developing the research and manuscript. No software or manuscript license has been assigned to this revision.
+The manuscript describes the use of generative AI. Formal checking and numerical tests have different scopes. Independent review of the mathematical models and the relation to earlier results is welcome. No additional software or manuscript license is assigned in this release.

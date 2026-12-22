@@ -19,4 +19,10 @@ The numerical scripts and the Lean proofs are supplementary. The central indepen
 
 ## Matching the paper to Lean
 
-The [verification map](formal/README.md) follows the section numbers. For each result, read the input structure as well as the conclusion. In particular, check the spectral factorization in `ProductBasis`, the representation of the marginals in `JointInput`, and the local bounds passed to `length_from_groups`. For Theorem 2, check both inclusions in `intermediate_optimal` against the permitted instruments and the conditioning in (25). For Proposition 10, verify that the physical maps satisfy `basisTNI`. These checks connect the physical protocol in the manuscript to the mathematical models in the repository.
+The public PDF preserves the fourth revision. The [current verification map](formal/README.md) describes the expanded code release. Run `lake env lean Statements.lean` in `formal/` to inspect the actual hypotheses. Three useful checks are the following.
+
+1. Follow `JointProtocol` from unflagged input through the bin isometry. Inspect the product action in `Executes` and the use of the same Kraus label for all coherent values of an earlier output. Verify that `TraceWithin` compares density operators on the full register.
+2. Read `PoolRun` without the potential proof. Verify that it permits sorting residuals and pairing independent members of distinct classes. Check the exact point at which applying a two-copy instrument would leave this recursion. The Bell example tests the distinction between joint and separate optimization.
+3. Compare `GHZProtocol`, `ProductOutput` and `PreparedW`. The first specifies the constructive model, the latter two give output descriptions used for upper bounds. The extension to another LOCC convention requires the two inclusions in `model_interval`.
+
+For the strict sweep refinement added in this code release, try a split arbitrarily close to the vacuum and a split close to the upper endpoint. With two parties the chord has no interior mesh point. The strict conclusion starts with three parties.

@@ -1,5 +1,15 @@
 # Revision history
 
+## Code release `proofs-v5` · 22 December 2026
+
+The two files in `paper/` are byte-for-byte identical to the anonymous `paper-v4` snapshot. This revision updates the proofs, numerical checks and review documentation.
+
+- The code builds a trace-preserving physical channel from local operations, connects its output to a standard GHZ register, and bounds its joint error. One reliable-rate definition covers both inequalities.
+- The restriction to separate instruments is explicit. A weighted collection can combine independent factors from different histories in one joint rate program. The optimal credit is proved for symmetric inputs and for a supplied permutation orbit.
+- The finite-length proof includes the sparse allocation and every rounded group. Splitting any balanced sweep at an interior point strictly improves ideal credit for at least three parties.
+- A two-sweep protocol gives 0.67 bits per input with at most 18 broadcasts. Integer arithmetic and analytic bounds in Lean certify the displayed rate comparisons. An additional numerical test checks the refinement by independent enumeration.
+- The inventory contains 1,075 named results in 223 modules. [Statements.lean](formal/Statements.lean) prints selected types. [The verification map](formal/README.md) describes the operational models and the role of external results.
+
 ## Manuscript revision 4 · 21 December 2026
 
 Tag `paper-v4`. The theorem statements, equation numbers and analytic arguments from `paper-v3` are unchanged. Section 9 and the new guide on page 19 describe the Lean development and the remaining analytic steps.

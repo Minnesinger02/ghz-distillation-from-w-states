@@ -1,106 +1,51 @@
-# Lean 4 verification map
+# Lean verification map
 
-This directory accompanies *GHZ distillation from W states by coherent weak measurements*. The [proof notes](PROOFS.md) explain where the formal arguments differ from the analytic proofs. All declarations are in the namespace `S7`. The development uses Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The manifest fixes the transitive revisions.
+This directory accompanies the anonymous fourth revision of *GHZ distillation from W states by coherent weak measurements*. The code release `proofs-v5` includes further proofs. The file [Statements.lean](Statements.lean) prints the types of 56 results and definitions for interpreting them. Start with [PaperResults.lean](S7/PaperResults.lean) and the definitions below. Declarations use the namespace `S7`.
 
-## Replay
+## What to read first
 
-From this directory, with Elan, Git and Python 3 available, run
+The three-party result is a pair of inequalities for a physical conversion rate and an equality for a restricted optimization. In `tripartite_results`, the expression `IsLUB (poolSymRates 2) (rate 3)` gives the least upper bound of credits in the recursion. The inequalities containing `Distillable (initial 3)` refer to trace-preserving conversion. There is a strict gap between the proved lower and upper constants.
+
+In several files `b` counts receivers and the number of parties is `b+1`. Elsewhere `r` or `p` counts all parties. `Real.log` uses the natural logarithm. `potential`, `balanced`, the stage entropies and many intermediate scores use nats. `bits`, `rate`, `swOptBits` and the public rate statements use bits. The output dimension for `m` GHZ bits is $2^m$.
+
+| Paper statement | Lean results | Interpretation |
+| --- | --- | --- |
+| Theorem 1 | [`symmetric_results`](S7/PaperResults.lean#L34), [`reliable_protocol`](S7/ReliableInterval.lean#L22), [`finite_length_protocol`](S7/ReliableInterval.lean#L66) | For every strict rate the broadcast bound is independent of block length. The finite-length estimate has a separate quantifier order. |
+| Theorem 2 | [`weighted_scope_theorem`](S7/PoolOptimum.lean#L24), [`history_scope_theorem`](S7/PhysRecursion.lean#L451), [`sw_minimum`](S7/StageAttained.lean#L26) | Least upper bound for the specified single-factor recursion, with the full joint rate program and arbitrary nonnegative class weights. |
+| Lemma 3 | [`joint_protocol_integer`](S7/JointProtocol.lean#L52), [`joint_protocol_one`](S7/JointProtocol.lean#L56), [`joint_protocol_liminf`](S7/JointProtocol.lean#L60) | One actual public message, arbitrary integer label size, exact recovery for one label and a finite list of varying position types. |
+| Corollary 4 | [`unequal_operational`](S7/LetterRates.lean#L59), [`exact_domination`](S7/SeparateSteps.lean#L29), [`separate_exact`](S7/SeparateSteps.lean#L57) | Reliable lower bound and an exact supremum over finite paths scored by the minimum receiver loss at each step. |
+| Lemma 5 | [`sweep_bounds_bits`](S7/GridInfimum.lean#L21), [`grid_infimum`](S7/GridInfimum.lean#L30), [`balanced_refinement_strict`](S7/Refinement.lean#L81) | Two-sided deficit and grid infimum. The strict improvement under subdivision strengthens the claim in the anonymous paper. |
+| Theorem 6 | [`uniform_length_protocol`](S7/UniformExecution.lean#L14), [`growing_length_protocol`](S7/ReliableInterval.lean#L76) | Integer output with sparse orders, rounding of the original supply, error $n^{-c}$ and the relative loss for growing party count. |
+| Lemma 7 | [`sourceU_formula`](S7/Distinguished.lean#L99), [`distinguished_convex`](S7/Distinguished.lean#L40), [`distinguished_anti`](S7/Distinguished.lean#L22) | Integral representation, joint convexity in the distinguished weight and scale, and monotonicity in the weight. |
+| Lemma 8 | [`local_measurement`](S7/LocalLoss.lean#L23), [`physPost_representable`](S7/PhysicalFactors.lean#L347) | One arbitrary finite-dimensional pure instrument, probability weights, physical residual and a bound on the sum of the other parties' losses. |
+| Corollary 9 | [`orbit_results`](S7/PaperResults.lean#L61), [`weighted_orbit_theorem`](S7/PoolOptimum.lean#L46), [`orbit_operational`](S7/LetterRates.lean#L64) | One input list contains all permutations, including repeats. Divide by $r!$ for the per-factor rate. |
+| Proposition 10 | [`finite_product_overlap`](S7/ProductMap.lean#L82), [`finite_output_product`](S7/ModelInterval.lean#L25), [`adaptive_overlap`](S7/Adaptive.lean#L76), [`model_interval`](S7/ModelInterval.lean#L60) | Conditional squared fidelity, a finite product-Kraus event, adaptive integral bound and the reliable-rate ceiling. |
+
+The two examples where combining inputs matters are [`bell_pooling_superadditive`](S7/ScopeExamples.lean#L323) and [`collective_outside_scope`](S7/ScopeExamples.lean#L607). The second has probability $2/9$ by [`collective_probability`](S7/CollectiveBranch.lean#L15). It demonstrates a change of factorization. It gives no rate for a collective protocol. For the numerical benchmarks see [`entropy_share`](S7/EntropyShare.lean#L16), [`three_rate_bracket`](S7/NumericalRates.lean#L56), [`two_sweep_margin`](S7/NumericalRates.lean#L68), [`table_values`](S7/ScheduleNumbers.lean#L43) and [`eighteen_broadcasts`](S7/ShortProtocol.lean#L48).
+
+## Definitions that determine the scope
+
+- [`Channel`](S7/Channel.lean#L15) imposes the Kraus completeness relation on the whole input space. [`LocalPlan`](S7/LocalPlan.lean#L33) uses public measurement outcomes, local isometries, private disposal, composition, adaptive continuations and local wire changes. [`Executes`](S7/LocalPlan.lean#L69) identifies the global Kraus family with these local maps. [`GHZProtocol`](S7/Operational.lean#L16) checks a normalized output at half trace distance from the pure target. [`LOCCRate`](S7/Operational.lean#L26) allows sufficiently large block lengths, and [`Distillable`](S7/Operational.lean#L30) is a supremum. The lower and upper bounds here use this same convention.
+- [`Letter`](S7/LetterRecovery.lean#L18) and [`Preparation`](S7/FlagPreparation.lean#L17) specify the assumptions of the coding lemma. The alphabet and local coordinate type may change with position. A common ambient dimension within a position suffices by padding the local systems with zero coordinates. The flag operation is given by local Kraus rows. The phase-sensitive correction is an exact product of local unitaries. [`JointProtocol`](S7/JointProtocol.lean#L19) also bounds the error of a perturbed input.
+- [`PoolRun`](S7/WeightedRecursion.lean#L17) is a **rate calculation** on a collection of pure factors. It is defined independently of the potential that bounds it. [`SWFeasible`](S7/SalekWinter.lean#L240) includes all subset constraints. [`poolSymRates`](S7/PoolOptimum.lean#L14) and [`poolOrbitRates`](S7/PoolOptimum.lean#L19) divide the total optimized credit by the original number of factors. The code proves the upper bound for this recursion and constructs specific protocols approaching the bound. It makes no physical implementation claim for every allowed scored path.
+- [`ProductOutput`](S7/ModelInterval.lean#L17) and [`OuterOutput`](S7/ModelInterval.lean#L36) describe larger classes for the converse. [`model_interval`](S7/ModelInterval.lean#L60) explicitly requires inclusion of the finite local constructions and domination by the output model of the converse. [`adaptive_overlap`](S7/Adaptive.lean#L76) also treats integrable outcome kernels. Translation of an externally specified measure-valued instrument into a measurable Kraus family is a mathematical modeling step. The formal proof of the adaptive inequality starts with those families.
+- The general Salek–Winter achievability theorem and the priority of earlier work are external to the verification. The lower bounds here have their own single-sender coding construction. The physical interpretation of finite complex Hilbert spaces and the identification of mathematical definitions with a chosen operational convention still require review.
+
+[Proof notes](PROOFS.md) explain some differences in the proofs, including the series argument and the proof for the permutation orbit.
+
+## Build, inventory and kernel replay
+
+Use Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` as recorded by [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). From this directory, with Elan, Git and Python 3 available, run
 
 ```sh
 lake exe cache get
-python3 test_check.py
-python3 check.py
+lake build
+python3 -B test_check.py
+python3 -B check.py
+lake env lean Statements.lean
+lake env python3 -B replay.py
 ```
 
-The first command retrieves compiled Mathlib dependencies. If the cache is unavailable, Lake can build them from source. The Python script uses only the standard library. It runs `lake build` followed by `lake env lean Audit.lean`, checks that every named theorem in the local modules has a matching report, and compares the dependencies theorem by theorem against [axioms.txt](axioms.txt). The allowed dependencies are `propext`, `Classical.choice` and `Quot.sound`. To inspect the statements in Lean, import `S7` and use `#check S7.recursion_optimal`, for example.
+The first command obtains third-party build artifacts. For a clean local check keep the dependency cache and start with no local `.lake/build` directory. The 223 source modules in [S7/](S7) contain 1,075 named theorem or lemma declarations. The count excludes definitions, generated declarations, the umbrella import and the command files.
 
-The parser tests cover Lake diagnostics, reordered or missing declarations, and unexpected dependencies. Git mirror notices on the diagnostic stream remain visible and do not enter the comparison.
-
-For optional kernel replay of the local compiled declarations against their imports, run `lake env python3 replay.py` to check one module at a time. This uses Lean's own kernel. It shares the toolchain's trust assumptions. The dependency cache and local build products are excluded from version control.
-
-## What the statements establish
-
-The [paper](../paper/GHZ-from-W.pdf) gives a reading guide on page 19. The local audit covers **365 named theorems and lemmas in 76 proof modules**. The proof statements spell out the interface to the paper. There is no single checked theorem about an arbitrary LOCC channel.
-
-- **Theorem 1 and Lemma 3.** `Flags` supplies an ordered finite ensemble and an expansion of the mean state. `JointInput` supplies commuting local representations and consistent marginals. The bin assignment and decoder are outputs of the proof. `ProductBasis` assumes the spectral factorization. `StepGuarantee` takes bounds on the information and second moment. The physical tensor representation, implementation of the controlled corrections, and application of contractivity to the output channel are analytic steps.
-- **Lemma 5 and Theorem 6.** The ideal grid estimates are unconditional in their stated domain. `length_from_groups` takes bounds on the actual flag losses and on each rounded group's shortfall. `group_code` proves a local coding bound under explicit variance, range and spectrum hypotheses. Matching every physical group to these data with a common constant uses Section 5 of the paper.
-- **Theorem 2 and Corollary 9.** `Program` is a relaxation over real numbers with complement constraints, a chain identity and data processing. The bound on the reward is proved inside Lean. The embedding of physical entropy data uses Section 6. The orbit calculation requires the supplied tensor factors in all permutations.
-- **Proposition 10.** The finite product-map inequality starts with complex rows and a trace bound on every computational basis input. The reduction of finite-round LOCC to finite product maps is the separable Choi argument in Section 8.
-
-## Index by manuscript section
-
-All names below belong to `S7`. The rate `rate`, separate schedule credits and `sepVal` use bits. The spectral variables, balanced losses, potential and raw flow rewards use nats. In `programRates` a requested bit rate is multiplied by `Real.log 2`. The variable `b` denotes the number of receivers, so the number of parties is `b + 1`. Sender positions are zero-based.
-
-### 1. Rate comparison
-
-| Sources | Entry points | What to check |
-| --- | --- | --- |
-| [Rates](S7/Rates.lean) | `rate_comparison` | The three-party benchmark lies strictly below the new lower bound, which is strictly below the ceiling. |
-
-### 2. Coherent recovery
-
-| Sources | Entry points | What to check |
-| --- | --- | --- |
-| [Flags](S7/Flags.lean) · [Spectral](S7/Spectral.lean) · [Ordered](S7/Ordered.lean) | `flag_tests`, `ordered_projection` | Construct the nested projections from ordered ensemble data and the expansion of the mean state. Bound the missed mass and the false alarm separately. |
-| [Information](S7/Information.lean) · [ProductFlags](S7/ProductFlags.lean) | `information_mean`, `information_exp`, `information_tail`, `product_moment`, `product_information_tail` | Identify the law in (6), including its support and exponential moment. ProductBasis supplies the reindexing and factorization needed for independent positions. |
-| [Decoder](S7/Decoder.lean) · [POVM](S7/POVM.lean) | `hayashi_nagaoka`, `complete_povm`, `matrix_decoder` | Use the finite spectrum to construct the support inverse. Assign the kernel to one label and prove the operator inequality. |
-| [Sampling](S7/Sampling.lean) · [Packing](S7/Packing.lean) | `perm_pair`, `common_partition` | Sample without replacement and choose one permutation controlling the sum of receiver errors. |
-| [Joint](S7/Joint.lean) · [Recovery](S7/Recovery.lean) | `coherent_isometry`, `joint_coding` | Construct the joint branch operators and prove (9) from commuting local observables with matching marginals. |
-| [Residual](S7/Residual.lean) · [Coherence](S7/Coherence.lean) | `residual_distance`, `effect_gap`, `full_bin_bound` | Compute the corrected vector distance, bound binary effect differences and aggregate the full-bin bounds. |
-| [Blocks](S7/Blocks.lean) · [Reliability](S7/Reliability.lean) | `code_bins`, `block_code`, `spectral_chebyshev` | Obtain (7) with the exact tail weight and integer bin count. Give a vanishing error bound at a fixed margin. |
-
-### 3. Weak instruments and separate schedules
-
-| Sources | Entry points | What to check |
-| --- | --- | --- |
-| [Instrument](S7/Instrument.lean) · [Binary](S7/Binary.lean) | `binary_kraus_complete`, `phase_recovery`, `weak_on` | Verify the binary instrument and construct the trial for a prescribed coordinate decrease. |
-| [Entropy](S7/Entropy.lean) · [Step](S7/Step.lean) | `f_concave`, `sweep_credit_lower` | Prove concavity on the closed determinant interval and take the actual minimum over all receivers at each position. |
-| [Grid](S7/Grid.lean) · [Margins](S7/Margins.lean) | `eventually_above`, `schedule_integer_targets`, `composite_distance` | Establish (14), obtain integer allocations with strict margins and propagate errors for contractive maps. |
-| [ScheduleCode](S7/ScheduleCode.lean) | `announce_word`, `reliable_schedule` | Obtain codes with a vanishing total error bound under the step data stated in StepGuarantee. Use exact announcement for zero yield. |
-| [Path](S7/Path.lean) · [Optimal](S7/Optimal.lean) | `schedule_bound`, `grid_realized`, `grid_optimal` | Realize each finite grid and prove the least upper bound of separate schedule credits. |
-| [Secants](S7/Secants.lean) · [Unequal](S7/Unequal.lean) | `later_slope`, `across_tie`, `sep_drop` | Use secants across ties of the minimum weight to prove the upper bound in Corollary 4. |
-| [Flatten](S7/Flatten.lean) · [SymmetricGrid](S7/SymmetricGrid.lean) · [UnequalOptimal](S7/UnequalOptimal.lean) | `level_minimum`, `any_grid`, `unequal_optimal` | Lower all coordinates to the minimum and approach the matching value in (15), including a zero minimum. |
-
-### 4. Balanced sweeps
-
-| Sources | Entry points | What to check |
-| --- | --- | --- |
-| [BalancedCredit](S7/BalancedCredit.lean) | `balanced_identity`, `fractional_credit`, `rounded_sweep` | Derive (16) in time order. Match sparse fractional credits and sum the loss for arbitrary receiver choices after rounding. |
-| [Curvature](S7/Curvature.lean) · [Chords](S7/Chords.lean) · [SweepBounds](S7/SweepBounds.lean) | `g_bounds`, `curv_secant`, `gap_order`, `chord_estimate` | Bound curvature by the series and compare the chord gaps all the way to zero. |
-| [Sweep](S7/Sweep.lean) · [GridLoss](S7/GridLoss.lean) | `sweep_loss`, `grid_identity`, `grid_loss_lower`, `grid_loss_upper` | Prove the two-sided estimate in Lemma 5, the lower bound for any strict grid and the quadratic mesh upper bound. |
-
-### 5. Finite block length
-
-| Sources | Entry points | What to check |
-| --- | --- | --- |
-| [Orders](S7/Orders.lean) | `sparse_orders`, `rounded_group`, `rounding_cost` | Preserve all sender and early-receiver means with at most r³ + 1 orders. Bound rounded group sizes and rounding losses. |
-| [FlagBounds](S7/FlagBounds.lean) · [Concentration](S7/Concentration.lean) | `flag_mean`, `grid_weight`, `likelihood_variance`, `product_tail` | Bound the flag mean, sum the logarithmic charges and prove concentration for independent bounded summands. |
-| [Shortfall](S7/Shortfall.lean) · [GroupCode](S7/GroupCode.lean) | `group_round`, `group_code`, `compose_polynomial` | Obtain integer group yields under the product spectral hypotheses, including zero yield, and sum the polynomial error bound. |
-| [Uniform](S7/Uniform.lean) · [FiniteLength](S7/FiniteLength.lean) · [LengthFromGroups](S7/LengthFromGroups.lean) | `uniform_deficit`, `uniform_from_sweeps`, `length_from_groups` | Derive (21) and the broadcast count from local flag and group bounds with a common constant. |
-
-### 6. The recursion and the potential
-
-| Sources | Entry points | What to check |
-| --- | --- | --- |
-| [Potential](S7/Potential.lean) · [Symmetric](S7/Symmetric.lean) · [Invariant](S7/Invariant.lean) | `potential_nonneg`, `potential_W`, `potential_invariant` | Prove nonnegativity, evaluate (28) and check invariance from pair products, even with only two active coordinates. |
-| [Columns](S7/Columns.lean) · [Branch](S7/Branch.lean) · [Receiver](S7/Receiver.lean) | `pure_columns`, `branch_loss`, `potential_average` | Preserve the complex Gram matrices of instrument columns and prove Lemma 8 with interference and zero outcomes. |
-| [Tree](S7/Tree.lean) · [RateProgram](S7/RateProgram.lean) | `trial_bound`, `joint_program_bound`, `complementary_gain` | Account for nonsender losses along instrument trees and check the joint complement inequalities, including the gain from pooling. |
-| [Program](S7/Program.lean) · [Supremum](S7/Supremum.lean) | `flow_bound`, `recursion_optimal`, `intermediate_optimal` | Prove the upper bound and matching supremum of the real relaxation. State the two inclusions needed for Theorem 2. |
-| [Clipping](S7/Clipping.lean) · [Pooled](S7/Pooled.lean) · [Band](S7/Band.lean) | `own_majorant`, `band_fee`, `geometric_path` | Construct the capped path of Corollary 9 on a geometric grid and bound the accumulated loss of the senders. |
-| [PooledOptimal](S7/PooledOptimal.lean) · [Orbit](S7/Orbit.lean) · [OrbitOptimal](S7/OrbitOptimal.lean) | `role_average`, `group_step`, `orbit_optimal` | Group every supplied role permutation by physical sender. Prove the supremum per input factor in the relaxation. |
-
-### 7. Convexity
-
-| Sources | Entry points | What to check |
-| --- | --- | --- |
-| [Heights](S7/Heights.lean) · [Jensen](S7/Jensen.lean) | `height_rep`, `scaled_rep`, `potential_jensen`, `instrument_U` | Derive (33), its integrability and scaling, then combine the kernel inequalities for the actual receiver function. |
-| [Coefficients](S7/Coefficients.lean) · [Convolution](S7/Convolution.lean) · [SeriesFinite](S7/SeriesFinite.lean) | `coefficient_comparison`, `convolution_identity`, `trunc_bound` | Count the terms of (37)–(38) and prove a second finite-sum estimate that avoids infinite rearrangements. |
-| [Series](S7/Series.lean) · [Weight](S7/Weight.lean) | `scalar_inequality`, `w_eq_entropy`, `w_deriv`, `sh_deriv` | Prove (35) for the infinite series, connect it to the entropy and justify differentiating the series. |
-| [Hessian](S7/Hessian.lean) · [Kernel](S7/Kernel.lean) · [Slab](S7/Slab.lean) · [Triangle](S7/Triangle.lean) | `hessian_psd`, `dInnerK_nonneg`, `kernel_convex`, `kernelK_anti` | Prove convexity and monotonicity in (34) on the closed triangle, including the join and singular endpoint. |
-
-### 8. Product maps
-
-| Sources | Entry points | What to check |
-| --- | --- | --- |
-| [WNorm](S7/WNorm.lean) · [WTensor](S7/WTensor.lean) | `one_bound`, `rawW_bound`, `wOut_bound` | Optimize the one-copy inequality and iterate over arbitrary complex rows on the full input block. |
-| [Holder](S7/Holder.lean) · [Converse](S7/Converse.lean) · [Capacity](S7/Capacity.lean) | `holder_power`, `product_overlap`, `output_bits`, `rate_ceiling` | Prove (39) under the basis contraction test, the finite bit ceiling and its asymptotic implication. |
+[check.py](check.py) verifies imports, scans source features and compares each current `#print axioms` report against [axioms.txt](axioms.txt) in inventory order. The only allowed dependencies are `propext`, `Classical.choice` and `Quot.sound`. [test_check.py](test_check.py) exercises missing, malformed, duplicated, reordered and unexpected reports. [replay.py](replay.py) invokes `leanchecker --verbose S7.ModuleName` separately for every proof module to limit memory use. It uses the Lean toolchain kernel with the compiled imports. This is a local replay, with those imports as dependencies, and carries no independent third-party endorsement.
