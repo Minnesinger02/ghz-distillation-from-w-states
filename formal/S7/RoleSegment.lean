@@ -22,9 +22,9 @@ theorem perm_move (h : WeakMove i a c) (σ : Perm (Fin (b+1))) :
     by simpa [permute] using h.le,?_⟩
   exact fun j hj => h.fixed _ (fun he => hj (σ.symm_apply_eq.mp he))
 
-theorem sender_role (hb : 0 < b) (h : WeakMove i a c)
+theorem one_role (hb : 0 < b) (h : WeakMove i a c)
     (S : Finset (Fin (b+1))) (s : Fin (b+1)) (hs : s ∉ S) :
-    SegmentRate (roleState i a c S) (roleState i a c (insert s S)) b (roleCredit i s a c) := by
+    RateAt (roleState i a c S) (roleState i a c (insert s S)) b 1 (roleCredit i s a c) := by
   obtain ⟨N,M,e,hl,hr⟩ := choose_part (fun σ : Perm (Fin (b+1)) => σ i = s)
   have : Nonempty (Fin N) := by
     obtain ⟨t,ht⟩ := e.surjective (Equiv.swap i s)
@@ -35,7 +35,7 @@ theorem sender_role (hb : 0 < b) (h : WeakMove i a c)
   let v := roleState i a c (insert s S)
   have hu t : leftData e u t = permute a (e (.inl t)) := by simp [leftData,u,roleState,hl,hs]
   have hv t : leftData e v t = permute c (e (.inl t)) := by simp [leftData,v,roleState,hl]
-  refine routed_rate (restSites s) hb e ?_ ?_ ?_ ?_
+  refine routed_one (restSites s) hb e ?_ ?_ ?_ ?_
   · intro σ
     unfold roleState
     split
@@ -59,25 +59,35 @@ theorem sender_role (hb : 0 < b) (h : WeakMove i a c)
     partyS univ (leftData e u t) j-partyS univ (leftData e v t) j
   rw [ite_eq_left (hl t),hu,hv,perm_entropy,perm_entropy]
 
-theorem all_roles (hb : 0 < b) (h : WeakMove i a c) :
-    SegmentRate (permute a) (permute c) b
+theorem sender_role (hb : 0 < b) (h : WeakMove i a c)
+    (S : Finset (Fin (b+1))) (s : Fin (b+1)) (hs : s ∉ S) :
+    SegmentRate (roleState i a c S) (roleState i a c (insert s S)) b (roleCredit i s a c) :=
+  forget_count (one_role hb h S s hs)
+
+theorem counted_roles (hb : 0 < b) (h : WeakMove i a c) :
+    RateAt (permute a) (permute c) b (b+1)
       ((Fintype.card (Perm (Fin (b+1))):ℝ)*pay i a c/b) := by
   have hh (S : Finset (Fin (b+1))) :
-      SegmentRate (permute a) (roleState i a c S) b (∑ s ∈ S, roleCredit i s a c) := by
+      RateAt (permute a) (roleState i a c S) b S.card (∑ s ∈ S, roleCredit i s a c) := by
     induction S using Finset.induction_on with
     | empty =>
       rw [sum_empty,show roleState i a c ∅ = permute a by funext σ; simp [roleState]]
-      exact zero_rate _ _
+      exact empty_at _ _
     | insert s S hs ih =>
-      rw [sum_insert hs,add_comm (roleCredit i s a c)]
-      exact rate_link ih (sender_role hb h S s hs)
+      rw [card_insert_of_notMem hs,sum_insert hs,add_comm (roleCredit i s a c)]
+      exact link_at ih (one_role hb h S s hs)
   have he : (∑ s, ∑ σ, inGroup i s σ) = (Fintype.card (Perm (Fin (b+1))):ℝ) := by
     rw [sum_comm]; simp [inGroup]
   have H := hh univ
   unfold roleCredit at H
   rw [show roleState i a c univ = permute c by funext σ; simp [roleState],
-    ← sum_div,← sum_mul,he] at H
+    ← sum_div,← sum_mul,he,card_univ,Fintype.card_fin] at H
   exact H
+
+theorem all_roles (hb : 0 < b) (h : WeakMove i a c) :
+    SegmentRate (permute a) (permute c) b
+      ((Fintype.card (Perm (Fin (b+1))):ℝ)*pay i a c/b) :=
+  forget_count (counted_roles hb h)
 
 end
 end S7

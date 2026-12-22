@@ -12,7 +12,7 @@ def main():
     base = Path(__file__).resolve().parent
     tests = sorted(base.glob("verify_s7*.py"))
     expected = {p.stem for p in (base / "results").glob("verify_s7*.txt")}
-    if len(expected) < 8 or {p.stem for p in tests} != expected:
+    if len(expected) < 9 or {p.stem for p in tests} != expected:
         raise RuntimeError("Test files and recorded results do not agree")
     if not __debug__:
         raise RuntimeError("Tests require assertions. Disable -O and PYTHONOPTIMIZE.")
